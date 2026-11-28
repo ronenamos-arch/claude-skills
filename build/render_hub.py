@@ -228,7 +228,7 @@ def freebies_html(freebies, prefix=""):
     <span class="free-cta">הורדה חינמית מיידית ←</span>
   </a>
 </li>""" for f in freebies)
-    return f"""<section class="freebies" aria-labelledby="freebies-h">
+    return f"""<section class="freebies" id="free-guides" aria-labelledby="freebies-h">
 <p class="sec-eyebrow reveal">מתנות מרונן</p>
 <h2 id="freebies-h" class="sec-title reveal">משאבים חינמיים להורדה</h2>
 <p class="muted reveal">מתנות דיגיטליות מהחנות של רונן ב-Gumroad: לוחצים, משאירים מייל והקובץ אצלכם. בלי תשלום, בלי מנוי.</p>
@@ -254,13 +254,23 @@ def course_cards_html(cards, prefix=""):
     </span>
   </a>
 </li>""" for c in cards)
-    return f"""<section class="coursecards" aria-labelledby="cc-h">
+    return f"""<section class="coursecards" id="my-courses" aria-labelledby="cc-h">
 <p class="sec-eyebrow reveal">הכשרה מעשית</p>
 <h2 id="cc-h" class="sec-title reveal">הקורסים של רונן</h2>
 <p class="muted reveal">רוצים ללכת עד הסוף? שני הקורסים המעשיים של רונן עמוס, רו"ח.</p>
 <ul class="cc-grid">
 {items}
 </ul></section>"""
+
+
+def topbar_buttons_html():
+    return ('<div class="topbtns">'
+            '<a class="tb tb-solid" href="#my-courses">הקורסים שלי</a>'
+            '<a class="tb tb-outline" href="#free-guides">מדריכים חינמיים</a></div>')
+
+
+def hub_topbar_html():
+    return '<div class="topbar topbar-hub rise">' + topbar_buttons_html() + '</div>'
 
 
 def filterbar_html(buckets):
@@ -286,7 +296,7 @@ def render():
     items.sort(key=lambda pair: pair[0].get("title", ""))
     buckets = group(items)
     total = sum(skill_count(item) for item, _ in items)
-    body = "\n".join([aurora_html(), '<div class="wrap">', constellation_html(items),
+    body = "\n".join([aurora_html(), '<div class="wrap">', constellation_html(items), hub_topbar_html(),
                       hero_html(total, len(items), catalog.get("guide"), ticker_phrases(items), catalog.get("guides", [])),
                       course_html(catalog.get("course")),
                       featured_html(items, catalog.get("featured", [])),

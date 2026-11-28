@@ -46,8 +46,9 @@ def header_html(page):
         header = f'<header class="hero hero-skill hero-media">{text}{media}</header>'
     else:
         header = f'<header class="hero hero-skill">{text}</header>'
-    return f"""<nav class="crumbs rise"><a href="../../">→ כל הסקילים</a>
-  <span class="sep">/</span> <span>{cat}</span></nav>
+    from render_hub import topbar_buttons_html
+    return f"""<div class="topbar rise"><nav class="crumbs"><a href="../../">→ כל הסקילים</a>
+  <span class="sep">/</span> <span>{cat}</span></nav>{topbar_buttons_html()}</div>
 {header}"""
 
 

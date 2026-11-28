@@ -476,3 +476,23 @@ details.faq[open] summary{color:var(--gold)}
 @media (max-width:760px){ .cc-grid{grid-template-columns:1fr; gap:20px} .freebies,.coursecards{margin-top:48px}
   .cc-body{padding:20px 20px 22px} }
 @media (max-width:640px){ .free-grid>li:last-child:nth-child(odd){grid-column:1/-1} }
+
+/* header buttons: courses + free guides */
+.freebies,.coursecards{scroll-margin-top:16px}
+.topbar{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.topbar .crumbs{padding-top:0}
+.topbar{padding-top:22px}
+.topbtns{display:flex; gap:8px; margin-inline-start:auto}
+.topbar-hub{padding-top:20px; margin-bottom:-36px; position:relative; z-index:2}
+.tb{display:inline-flex; align-items:center; white-space:nowrap; text-decoration:none; font-weight:600;
+  font-size:.88rem; line-height:1; padding:10px 16px; border-radius:999px; border:1px solid var(--gold);
+  transition:filter 200ms, background 200ms, color 200ms}
+.tb-solid{background:var(--gold); color:#1a1407}
+.tb-outline{background:transparent; color:var(--gold)}
+.tb:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+@media (hover:hover) and (pointer:fine){ .tb-solid:hover{filter:brightness(1.07)} .tb-outline:hover{background:rgba(255,211,110,.12)} }
+@media (max-width:480px){
+  .topbar{gap:10px}
+  .topbtns{gap:6px; width:100%; justify-content:flex-start; flex-direction:row-reverse}
+  .tb{font-size:.8rem; padding:9px 12px}
+}
