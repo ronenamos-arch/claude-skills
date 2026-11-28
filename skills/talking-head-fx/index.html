@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ronenamos-arch.github.io/claude-skills/assets/og/talking-head-fx-083469a8.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../../assets/site.css?v=6cf4b848">
+<link rel="stylesheet" href="../../assets/site.css?v=7967d15f">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.motionReady)document.documentElement.classList.remove('js')},2500)</script>
 <script src="../../assets/motion.js?v=8b14141c" defer></script>
 </head>
@@ -45,7 +45,7 @@
 <div class="card after"><h3>מה מקבלים</h3><div class="sample">טבלה של 9 אפקטים לאישור, ואחריה ריל 9:16 עם כתוביות מילה-מילה: זום חד בפתיחה, צ&#x27;קליסט קופץ על &#x27;שלושה טיפים&#x27;, חלון צ&#x27;אט כשמוזכר קלוד, גרף שעולה ל-10x על &#x27;פי עשר&#x27;, ורשימת סיכום בסוף</div></div></div>
 </section>
 <section class="reveal"><h2>מה צריך שיהיה מותקן</h2>
-<div class="card"><table class="tbl"><tr><th>מה</th><th>למה / הערה</th></tr><tr><td><b>Python 3 עם opencv-python ו-numpy</b></td><td>למעקב אחרי הפנים. הסקיל מריץ בדיקת מוכנות (preflight) שמראה בעברית מה חסר ואיך מתקינים</td></tr><tr><td><b>ffmpeg ו-Node.js</b></td><td>ffmpeg חותך ומקודד וידאו. Node מריץ את HyperFrames דרך npx, בלי התקנה נוספת</td></tr><tr><td><b>faster-whisper (לא חובה)</b></td><td>לתמלול מקומי בלי מפתח API. בלעדיו אפשר להביא תמלול מוכן, או לוותר על כתוביות</td></tr><tr><td><b>זמן לגזירת רקע</b></td><td>אפקטים שבהם אתה גזור (מסך ירוק, סטודיו, מגזין) מריצים הסרת רקע על המעבד, רק על החלונות שלהם. בהרצה הראשונה יורד מודל של כ-168MB</td></tr></table><p class="tag"><b>לתשומת לבך:</b> הכי טוב לצלם עומד (9:16) ובאור טוב. סרטון אופקי ממצלמת רשת שנחתך לעומד יוצא צמוד ורך, והזומים מגדילים גם את הטשטוש. אם הפנים מוסתרות או בפרופיל חד, הזומים מכוונים לנקודה האחרונה שזוהתה</p></div></section>
+<div class="card"><div class="table-scroll"><table class="tbl"><tr><th>מה</th><th>למה / הערה</th></tr><tr><td><b>Python 3 עם opencv-python ו-numpy</b></td><td>למעקב אחרי הפנים. הסקיל מריץ בדיקת מוכנות (preflight) שמראה בעברית מה חסר ואיך מתקינים</td></tr><tr><td><b>ffmpeg ו-Node.js</b></td><td>ffmpeg חותך ומקודד וידאו. Node מריץ את HyperFrames דרך npx, בלי התקנה נוספת</td></tr><tr><td><b>faster-whisper (לא חובה)</b></td><td>לתמלול מקומי בלי מפתח API. בלעדיו אפשר להביא תמלול מוכן, או לוותר על כתוביות</td></tr><tr><td><b>זמן לגזירת רקע</b></td><td>אפקטים שבהם אתה גזור (מסך ירוק, סטודיו, מגזין) מריצים הסרת רקע על המעבד, רק על החלונות שלהם. בהרצה הראשונה יורד מודל של כ-168MB</td></tr></table></div><p class="tag"><b>לתשומת לבך:</b> הכי טוב לצלם עומד (9:16) ובאור טוב. סרטון אופקי ממצלמת רשת שנחתך לעומד יוצא צמוד ורך, והזומים מגדילים גם את הטשטוש. אם הפנים מוסתרות או בפרופיל חד, הזומים מכוונים לנקודה האחרונה שזוהתה</p></div></section>
 <section id="install" class="reveal"><h2>התקנה בהדבקה אחת</h2>
 <p>פותחים את Claude Code, מדביקים את הבלוק הבא, והוא מתקין הכול לבד:</p>
 <div class="card promptbox">
