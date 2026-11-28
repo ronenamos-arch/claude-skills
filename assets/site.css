@@ -493,6 +493,7 @@ details.faq[open] summary{color:var(--gold)}
 @media (hover:hover) and (pointer:fine){ .tb-solid:hover{filter:brightness(1.07)} .tb-outline:hover{background:rgba(255,211,110,.12)} }
 @media (max-width:480px){
   .topbar{gap:10px}
-  .topbtns{gap:6px; width:100%; justify-content:flex-start; flex-direction:row-reverse}
+  .topbtns{gap:6px; width:100%; justify-content:flex-end}
+  .topbar-hub{margin-bottom:-24px}
   .tb{font-size:.8rem; padding:9px 12px}
 }
