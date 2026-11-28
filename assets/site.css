@@ -478,7 +478,7 @@ details.faq[open] summary{color:var(--gold)}
 @media (max-width:640px){ .free-grid>li:last-child:nth-child(odd){grid-column:1/-1} }
 
 /* header buttons: courses + free guides */
-.freebies,.coursecards{scroll-margin-top:16px}
+.freebies,.coursecards{scroll-margin-top:56px}
 .topbar{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
 .topbar .crumbs{padding-top:0}
 .topbar{padding-top:22px}
