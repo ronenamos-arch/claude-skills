@@ -90,7 +90,7 @@ def example_html(page):
 def requires_html(page):
     rows = "".join(f"<tr><td><b>{esc(r.get('item'))}</b></td><td>{esc(r.get('note', ''))}</td></tr>"
                    for r in page.get("requires", []))
-    body = (f'<table class="tbl"><tr><th>מה</th><th>למה / הערה</th></tr>{rows}</table>'
+    body = (f'<div class="table-scroll"><table class="tbl"><tr><th>מה</th><th>למה / הערה</th></tr>{rows}</table></div>'
             if rows else "<p>שום דבר מעבר ל-Claude Code עצמו.</p>")
     caution = page.get("caution")
     note = f'<p class="tag"><b>לתשומת לבך:</b> {esc(caution)}</p>' if caution else ""

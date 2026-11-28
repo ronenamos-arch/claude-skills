@@ -138,6 +138,7 @@ ul.checks li::before{content:"✓"; position:absolute; inset-inline-start:0; col
 .ba .card{margin:0}
 .ba .card.after{border-color:#3a4130}
 .sample{background:var(--card-2); border-radius:10px; padding:13px 15px; font-size:.93rem; line-height:1.75; color:#d8dde5; white-space:pre-line}
+.table-scroll{width:100%; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch}
 .tbl{width:100%; border-collapse:collapse; font-size:.95rem}
 .tbl th,.tbl td{border-bottom:1px solid var(--line); padding:10px 8px; text-align:start; vertical-align:top}
 .tbl th{color:var(--gold); font-weight:600}
