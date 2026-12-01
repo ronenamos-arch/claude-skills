@@ -18,7 +18,7 @@
   var cards = Array.prototype.slice.call(document.querySelectorAll(".cardwrap"));
   var sections = document.querySelectorAll("section.cat");
   var empty = document.querySelector(".empty");
-  var active = "all";
+  var active = nav.dataset.default || "all";
 
   function matches(card, q) {
     var okCat = active === "all" || card.dataset.cat === active;
@@ -80,7 +80,7 @@
   function initPill() {
     copy.hidden = false;
     nav.classList.add("has-pill");
-    movePill(0);
+    chips.forEach(function (c, i) { if (c.dataset.filter === active) movePill(i); });
     copy.getBoundingClientRect();           // place instantly, animate only later moves
     copy.classList.add("ready");
     window.addEventListener("resize", function () {

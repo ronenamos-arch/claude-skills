@@ -11,6 +11,11 @@
 כל שינוי משמעותי לפרויקט מתועד כאן.
 פורמט: [Keep a Changelog](https://keepachangelog.com) · גרסאות: [SemVer](https://semver.org).
 
+## [1.17.0] - 2026-12-01
+
+### Added (תוסף)
+- סקיל חדש עם דף הסבר בעברית: [priority-mcp-connect](src/priority-mcp-connect/SKILL.md), חיבור Claude ל-Priority דרך שרת ה-MCP הרשמי. בסך הכול 50 סקילים.
+
 ## [1.16.0] - 2026-11-27
 
 ### Added (תוסף)

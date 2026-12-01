@@ -498,3 +498,17 @@ details.faq[open] summary{color:var(--gold)}
   .topbar-hub{margin-bottom:-24px}
   .tb{font-size:.8rem; padding:9px 12px}
 }
+
+/* ---------- download heading above the filter bar ---------- */
+.dl-heading{position:relative; margin:48px 0 0; padding:30px 20px 26px; text-align:center; border-radius:20px;
+  border:1px solid #4a3d18; overflow:hidden;
+  background:radial-gradient(120% 140% at 50% 0%,rgba(255,211,110,.20) 0%,rgba(255,153,77,.07) 45%,rgba(255,255,255,0) 75%),linear-gradient(160deg,#231d0f 0%,var(--card) 70%);
+  box-shadow:0 10px 40px rgba(255,190,80,.08)}
+.dl-heading::before{content:"⬇"; display:block; margin:0 auto 10px; width:46px; height:46px; line-height:46px; border-radius:50%;
+  font-size:1.4rem; color:#1a1407; background:linear-gradient(135deg,#ffe08a,#ffb347); box-shadow:0 0 24px rgba(255,211,110,.45)}
+.dl-heading h2{margin:0 0 10px; font-size:clamp(1.7rem,5.6vw,2.6rem); font-weight:800; line-height:1.15; letter-spacing:-.015em;
+  background:linear-gradient(90deg,#fff3c9 0%,#ffd36e 50%,#ffb347 100%); -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:#ffd36e}
+.dl-heading p{margin:0; color:#fff; font-size:1.05rem}
+.dl-heading::after{content:""; display:block; width:90px; height:3px; margin:18px auto 0; border-radius:3px;
+  background:linear-gradient(90deg,transparent,#ffd36e,transparent)}

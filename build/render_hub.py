@@ -47,13 +47,16 @@ def group(items):
     return {k: v for k, v in buckets.items() if v}
 
 
+DEFAULT_CAT = "finance"  # the hub opens on this category, not on "all"
+
+
 def chip_list(buckets, tag):
     """One row of chips. tag='a' is the real row; tag='span' is the pill copy."""
-    first = {"a": ' href="#top" data-filter="all" aria-pressed="true"', "span": ""}[tag]
+    first = {"a": ' href="#top" data-filter="all" aria-pressed="false"', "span": ""}[tag]
     chips = [f'<{tag} class="chip"{first}>הכול</{tag}>']
     for key, entries in buckets.items():
         icon, label = CATEGORIES[key]
-        attrs = (f' href="#cat-{key}" data-filter="{key}" aria-pressed="false"' if tag == "a" else "")
+        attrs = (f' href="#cat-{key}" data-filter="{key}" aria-pressed="{"true" if key == DEFAULT_CAT else "false"}"' if tag == "a" else "")
         chips.append(f'<{tag} class="chip"{attrs}>{icon} {esc(label)} '
                      f'<span class="n">{len(entries)}</span></{tag}>')
     return "\n".join(chips)
@@ -64,7 +67,8 @@ def sections_html(buckets):
     for key, entries in buckets.items():
         icon, label = CATEGORIES[key]
         cards = "\n".join(card_html(item, ext) for item, ext in entries)
-        out.append(f"""<section class="cat" id="cat-{key}" data-cat="{key}">
+        hid = "" if key == DEFAULT_CAT else " hidden"
+        out.append(f"""<section class="cat" id="cat-{key}" data-cat="{key}"{hid}>
 <h2 class="reveal"><span aria-hidden="true">{icon}</span> {esc(label)}</h2>
 <ul class="grid">
 {cards}
@@ -273,11 +277,18 @@ def hub_topbar_html():
     return '<div class="topbar topbar-hub rise">' + topbar_buttons_html() + '</div>'
 
 
+def download_heading_html():
+    return """<div class="dl-heading reveal">
+  <h2 id="dl-h">הסקילים להורדה: בחרו סקיל ותורידו</h2>
+  <p>לכל סקיל יש דף הסבר והתקנה בהדבקה אחת. בחרו תחום, פתחו את הסקיל והתקינו.</p>
+</div>"""
+
+
 def filterbar_html(buckets):
     return f"""<div class="filterbar">
   <input class="search" type="search" placeholder="חיפוש סקיל... (למשל: וורד, בוט, יוטיוב)"
          aria-label="חיפוש סקיל" hidden>
-  <nav class="chips" aria-label="סינון לפי תחום">
+  <nav class="chips" aria-label="סינון לפי תחום" data-default="{DEFAULT_CAT}">
     <div class="chips-row">
 {chip_list(buckets, "a")}
     </div>
@@ -301,7 +312,7 @@ def render():
                       course_html(catalog.get("course")),
                       featured_html(items, catalog.get("featured", [])),
                       install_all_html(total),
-                      filterbar_html(buckets), '<main id="skills">', sections_html(buckets),
+                      download_heading_html(), filterbar_html(buckets), '<main id="skills">', sections_html(buckets),
                       "</main>", freebies_html(catalog.get("freebies", [])),
                       course_cards_html(catalog.get("course_cards", [])), footer_html(rights=True), "</div>"])
     html = page_shell(HUB_TITLE, HUB_DESC, "🧰", "assets/site.css", body, SCRIPTS, page_path="", og_name="hub")
