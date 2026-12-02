@@ -34,6 +34,7 @@ skill gws-israeli-business-sheets
 skill israeli-annual-reports
 skill il-invoice-organizer
 skill israeli-expense-categorizer
+skill session-wrapup
 skill work-summary
 skill pdf-flipbook
 skill code-snippets-library
