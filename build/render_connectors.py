@@ -144,11 +144,14 @@ KEYS = {"Gmail": "gmail", "Google Calendar": "calendar", "Google Drive": "drive"
 def shot_html(name, prefix="", big=False):
     key = KEYS[name]
     url, dom, label = SHOTS[key]
-    cls = "cx-shot cx-lg big" if big else "cx-shot cx-lg"
-    return (f'<figure class="{cls}"><a class="cx-pic" href="{url}" target="_blank" rel="noopener">'
+    cls = "cx-pic big" if big else "cx-pic"
+    return (f'<a class="{cls}" href="{url}" target="_blank" rel="noopener" aria-label="האתר הרשמי של {esc(label)}">'
             f'<img src="{prefix}assets/connectors/{key}.webp" width="256" height="256" loading="lazy" '
-            f'alt="הלוגו של {esc(label)}"></a>'
-            f'<figcaption>אתר רשמי: <a class="nw" href="{url}" target="_blank" rel="noopener">{dom}&nbsp;↗</a></figcaption></figure>')
+            f'alt="הלוגו של {esc(label)}"></a>')
+
+
+def head(name, title_html, prefix="../"):
+    return f'<div class="cx-head">{shot_html(name, prefix)}<span class="cx-t">{title_html}</span></div>'
 
 
 CSS_LINK = '<link rel="stylesheet" href="{p}assets/connectors.css">'
@@ -189,26 +192,23 @@ def steps_html(steps):
 
 def basic_card(c):
     return f"""<li class="cx-card reveal">
-  {shot_html(c['name'], '../')}
-  <span class="cx-t">{esc(c['name'])}</span>
+  {head(c['name'], esc(c['name']))}
   <span class="cx-d">{esc(c['what'])}</span>
   <span class="cx-ask">לדוגמה: "{esc(c['ask'])}"</span>
-  {src_link(c['src']) if host(c['src']) != host(SHOTS[KEYS[c['name']]][0]) else ''}
+  {src_link(c['src'])}
 </li>"""
 
 
 def vendor_card(c):
     if c.get("page"):
         return f"""<li class="cx-card cx-link reveal">
-  {shot_html(c['name'], '../')}
-  <span class="cx-t">{esc(c['name'])} <span class="badge ext">דף נפרד ↗</span></span>
+  {head(c['name'], esc(c['name']) + ' <span class="badge ext">דף נפרד ↗</span>')}
   <span class="cx-d">{esc(c['what'])}</span>
   <a class="cx-go" href="{esc(c['page'])}">לדף של {esc(c['name'])} ←</a>
 </li>"""
     note = f'<span class="cx-note">{esc(c["note"])}</span>' if c.get("note") else ""
     return f"""<li class="cx-card reveal">
-  {shot_html(c['name'], '../')}
-  <span class="cx-t">{esc(c['name'])}</span>
+  {head(c['name'], esc(c['name']))}
   <span class="cx-d">{esc(c['what'])}</span>
   <details class="cx-how"><summary>איך מחברים</summary>{steps_html(c['steps'])}
     <span class="cx-ask">לדוגמה: "{esc(c['ask'])}"</span>{note}
@@ -271,15 +271,14 @@ def hub():
         '<div class="cx-light">',
         f"""<section class="reveal" id="basics"><h2>הבסיס שכולם מכירים</h2>
 <p class="muted">החיבור הרגיל: ב-Claude נכנסים ל-Customize ואז Connectors, בוחרים את השירות, לוחצים Connect ומתחברים לחשבון.</p>
-<ul class="cx-grid cx-grid2">{"".join(basic_card(c) for c in BASIC)}</ul>
+<ul class="cx-grid cx-grid4">{"".join(basic_card(c) for c in BASIC)}</ul>
 <aside class="cx-callout"><h3>חשבון עבודה של Microsoft</h3><ul class="cx-warn">{"".join(f"<li>{esc(n)}</li>" for n in BASIC_NOTE)}</ul></aside></section>""",
         f"""<section class="reveal"><h2>כלים וספקים</h2>
 <p class="muted">Zapier ו-Composio מחברים אפליקציות רבות דרך חיבור אחד, ולכל אחד מהם יש דף משלו.</p>
 <ul class="cx-grid">{"".join(vendor_card(c) for c in VENDORS)}</ul></section>""",
         f"""<section class="reveal" id="special"><h2>מיוחד: K-φ לדוחות כספיים</h2>
 <div class="card cx-kcard">
-  {shot_html('K-φ', '../', True)}
-  <p class="cx-big">{esc(k['name'])}</p>
+  <div class="cx-head big">{shot_html('K-φ', '../')}<p class="cx-big">{esc(k['name'])}</p></div>
   <p>{esc(k['what'])}</p>
   <h3>מה הוא עושה</h3><ul class="checks">{kg}</ul>
   <h3>איך מחברים</h3>{steps_html(k['steps'])}
@@ -310,10 +309,10 @@ def detail(p):
   <h1 class="rise">{esc(p['name'])} ב-Claude</h1>
   <p class="sub rise">{esc(p['tagline'])}</p>
   <div class="cta rise"><a class="btn" href="#connect">איך מחברים</a>
-  <a class="btn ghost" href="../">→ לכל הקונקטורים</a></div>
+  <a class="btn ghost" href="../"><span aria-hidden="true">→</span><span>לכל הקונקטורים</span></a></div>
 </div></header>""",
         '<div class="cx-light">',
-        f'<section class="reveal">{shot_html(p["name"], "../../", True)}<h2>מה זה</h2><div class="card prose">{paras}</div></section>',
+        f'<section class="reveal"><h2>מה זה</h2><div class="card prose"><div class="cx-head big">{shot_html(p["name"], "../../")}<span class="cx-big">{esc(p["name"])}</span></div>{paras}</div></section>',
         f'<section id="connect" class="reveal"><h2>איך מחברים</h2><div class="card">{steps_html(p["steps"])}</div></section>',
         f"""<section class="reveal"><h2>דוגמה לניסוח</h2>
 <ul class="says"><li class="say">"{esc(p['ask'])}"</li></ul>
@@ -321,7 +320,7 @@ def detail(p):
         f'<section class="reveal"><h2>מה כדאי לדעת</h2><div class="card"><ul class="cx-warn">{checks}</ul></div></section>',
         f'<section class="reveal"><h2>מקורות רשמיים</h2><ul class="cx-srcs">{srcs}</ul></section>',
         '</div>',
-        '<nav class="back"><a class="btn ghost" href="../">→ לכל הקונקטורים</a></nav>',
+        '<nav class="back"><a class="btn ghost" href="../"><span aria-hidden="true">→</span><span>לכל הקונקטורים</span></a></nav>',
         cta_html("../../"), footer_html(rights=True), "</div>",
     ])
     write_text(OUT / p["slug"] / "index.html", shell(

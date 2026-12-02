@@ -185,3 +185,22 @@ body.cx .cx-lg.big .cx-pic{width:104px; height:104px; border-radius:24px}
 body.cx .cx-kcard .cx-lg.big{margin:0 0 8px}
 @media (max-width:640px){body.cx .cx-lg .cx-pic{width:72px; height:72px; border-radius:18px}}
 @media (min-width:561px){body.cx .cx-grid2{grid-template-columns:repeat(2,1fr)}}
+
+/* v7 logos beside name */
+body.cx .cx-light section{max-width:none}
+body.cx .cx-grid{grid-template-columns:repeat(3,1fr)}
+body.cx .cx-grid4{grid-template-columns:repeat(2,1fr)}
+@media (min-width:980px){body.cx .cx-grid4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){body.cx .cx-grid,body.cx .cx-grid4{grid-template-columns:1fr}}
+@media (min-width:561px) and (max-width:760px){body.cx .cx-grid{grid-template-columns:repeat(2,1fr)}}
+body.cx .cx-head{display:flex; align-items:center; gap:12px; padding:16px 16px 4px}
+body.cx .cx-head .cx-t{flex:1; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:1.08rem}
+body.cx .cx-pic{flex:none; display:block; width:56px; height:56px; border-radius:14px; overflow:hidden; background:#fff; border:1px solid #e4dfd2; box-shadow:0 3px 10px rgba(40,30,0,.12)}
+body.cx .cx-pic img{display:block; width:100%; height:100%; object-fit:cover}
+body.cx .cx-head.big{padding:0 0 10px}
+body.cx .cx-head.big .cx-pic{width:64px; height:64px; border-radius:16px}
+body.cx .cx-card > .cx-head{margin-inline:0}
+body.cx .cx-big{margin:0}
+body.cx .cx-kcard .cx-box,body.cx .cx-kcard .promptbox{width:100%; box-sizing:border-box}
+body.cx .btn{direction:rtl}
+body.cx .btn.ghost{display:inline-flex; flex-direction:row; direction:rtl; align-items:center; gap:8px}
