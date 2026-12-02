@@ -122,7 +122,7 @@ ZAPIER = {
                 ("Zapier MCP: התחלה מהירה", "https://docs.zapier.com/mcp/get-started/quickstart")],
 }
 
-# Real screenshots of each official home page, captured 2026-12-02 (assets/connectors/<key>.webp).
+# Official logos (site icons from each vendor's own domain), fetched 2026-12-02 (assets/connectors/<key>.webp).
 SHOTS = {
     "gmail": ("https://workspace.google.com/products/gmail/", "workspace.google.com", "Gmail"),
     "calendar": ("https://workspace.google.com/products/calendar/", "workspace.google.com", "Google Calendar"),
@@ -144,11 +144,11 @@ KEYS = {"Gmail": "gmail", "Google Calendar": "calendar", "Google Drive": "drive"
 def shot_html(name, prefix="", big=False):
     key = KEYS[name]
     url, dom, label = SHOTS[key]
-    cls = "cx-shot big" if big else "cx-shot"
+    cls = "cx-shot cx-lg big" if big else "cx-shot cx-lg"
     return (f'<figure class="{cls}"><a class="cx-pic" href="{url}" target="_blank" rel="noopener">'
-            f'<img src="{prefix}assets/connectors/{key}.webp" width="960" height="540" loading="lazy" '
-            f'alt="צילום מסך של הדף הראשי של {esc(label)}"></a>'
-            f'<figcaption>מקור: <a class="nw" href="{url}" target="_blank" rel="noopener">{dom}&nbsp;↗</a></figcaption></figure>')
+            f'<img src="{prefix}assets/connectors/{key}.webp" width="256" height="256" loading="lazy" '
+            f'alt="הלוגו של {esc(label)}"></a>'
+            f'<figcaption>אתר רשמי: <a class="nw" href="{url}" target="_blank" rel="noopener">{dom}&nbsp;↗</a></figcaption></figure>')
 
 
 CSS_LINK = '<link rel="stylesheet" href="{p}assets/connectors.css">'
@@ -271,7 +271,7 @@ def hub():
         '<div class="cx-light">',
         f"""<section class="reveal" id="basics"><h2>הבסיס שכולם מכירים</h2>
 <p class="muted">החיבור הרגיל: ב-Claude נכנסים ל-Customize ואז Connectors, בוחרים את השירות, לוחצים Connect ומתחברים לחשבון.</p>
-<ul class="cx-grid">{"".join(basic_card(c) for c in BASIC)}</ul>
+<ul class="cx-grid cx-grid2">{"".join(basic_card(c) for c in BASIC)}</ul>
 <aside class="cx-callout"><h3>חשבון עבודה של Microsoft</h3><ul class="cx-warn">{"".join(f"<li>{esc(n)}</li>" for n in BASIC_NOTE)}</ul></aside></section>""",
         f"""<section class="reveal"><h2>כלים וספקים</h2>
 <p class="muted">Zapier ו-Composio מחברים אפליקציות רבות דרך חיבור אחד, ולכל אחד מהם יש דף משלו.</p>
@@ -305,7 +305,7 @@ def detail(p):
     body = "\n".join([
         aurora_html(dim=True), '<div class="wrap">',
         topbar("../../", f'<a href="../">קונקטורים</a> <span class="sep">/</span> <span>{esc(p["name"])}</span>'),
-        f"""<header class="hero hero-skill cx-hero"><figure class="cx-banner" aria-hidden="true"><img src="../assets/connectors/banner.webp" width="820" height="528" alt=""></figure><div class="hero-text">
+        f"""<header class="hero hero-skill cx-hero"><figure class="cx-banner" aria-hidden="true"><img src="../../assets/connectors/banner.webp" width="820" height="528" alt=""></figure><div class="hero-text">
   <p class="eyebrow rise">AI Finance Transformation</p>
   <h1 class="rise">{esc(p['name'])} ב-Claude</h1>
   <p class="sub rise">{esc(p['tagline'])}</p>

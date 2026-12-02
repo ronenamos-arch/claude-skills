@@ -174,3 +174,14 @@ body.cx header.cx-hero{max-width:none !important; width:100%}
 @media (min-width:860px){.cx-hero{margin-bottom:22px}}
 @media (max-width:640px){body.cx .free-pic img{object-fit:contain !important; height:auto !important; aspect-ratio:auto !important}}
 @media (max-width:640px){body.cx .free-pic{aspect-ratio:auto !important}}
+
+/* logos-only cards */
+body.cx .cx-lg{display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin:0; padding:18px 16px 0}
+body.cx .cx-lg .cx-pic{background:none; border:0; display:block; width:84px; height:84px; border-radius:20px; overflow:hidden; box-shadow:0 4px 14px rgba(40,30,0,.14)}
+body.cx .cx-lg img{width:100%; height:100%; aspect-ratio:1/1; object-fit:contain; border:0; border-radius:0; background:#fff}
+body.cx .cx-lg figcaption{padding:2px 0 0; font-size:.8rem}
+body.cx .cx-lg.big{margin:0 0 10px; padding:0}
+body.cx .cx-lg.big .cx-pic{width:104px; height:104px; border-radius:24px}
+body.cx .cx-kcard .cx-lg.big{margin:0 0 8px}
+@media (max-width:640px){body.cx .cx-lg .cx-pic{width:72px; height:72px; border-radius:18px}}
+@media (min-width:561px){body.cx .cx-grid2{grid-template-columns:repeat(2,1fr)}}
