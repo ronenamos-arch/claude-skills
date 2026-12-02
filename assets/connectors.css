@@ -93,3 +93,20 @@
 .cx-fan img:nth-child(2){transform:translateY(-8px)}
 @media (min-width:760px){.cx-light{padding:28px 26px 14px}}
 .cx-fan{align-items:center} .cx-fan img{width:32%; flex:0 0 32%}
+
+/* ---- v3 fixes ---- */
+.cx-shot img{aspect-ratio:16/9}
+.cx-shot figcaption{padding:6px 16px 0; font-size:.85rem}
+.cx-shot.big figcaption{padding:8px 2px 0}
+.nw,.cx-shot figcaption a{white-space:nowrap}
+.cx-card > .cx-src{padding:4px 0; min-height:0; margin-top:6px}
+.cx-how summary{padding:8px 0; min-height:0}
+.cx-card > .cx-how{margin-top:0}
+pre.cx-url{white-space:pre; overflow-x:auto; font-size:.78rem; word-break:normal; overflow-wrap:normal; direction:ltr; text-align:left; padding-top:44px}
+.cx-box{overflow:hidden}
+.cx-card{gap:4px}
+.cx-card > .cx-how summary{padding:4px 0; min-height:0}
+.cx-card > .cx-src{margin-top:0; padding:2px 0; display:block; min-height:0; line-height:1.4}
+.cx-fan{display:none}
+body.cx .promptbox pre.cx-url{white-space:pre !important; overflow-x:auto; word-break:keep-all !important; overflow-wrap:normal !important; font-size:.76rem}
+body.cx .cx-kcard .cx-shot.big{margin:0 -4px 8px}

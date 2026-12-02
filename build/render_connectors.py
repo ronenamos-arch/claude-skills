@@ -146,9 +146,9 @@ def shot_html(name, prefix="", big=False):
     url, dom, label = SHOTS[key]
     cls = "cx-shot big" if big else "cx-shot"
     return (f'<figure class="{cls}"><a class="cx-pic" href="{url}" target="_blank" rel="noopener">'
-            f'<img src="{prefix}assets/connectors/{key}.webp" width="960" height="353" loading="lazy" '
+            f'<img src="{prefix}assets/connectors/{key}.webp" width="960" height="540" loading="lazy" '
             f'alt="צילום מסך של הדף הראשי של {esc(label)}"></a>'
-            f'<figcaption>צילום מסך מהאתר הרשמי, 2.12.2026 · <a href="{url}" target="_blank" rel="noopener">{dom} ↗</a></figcaption></figure>')
+            f'<figcaption>מקור: <a class="nw" href="{url}" target="_blank" rel="noopener">{dom}&nbsp;↗</a></figcaption></figure>')
 
 
 CSS_LINK = '<link rel="stylesheet" href="{p}assets/connectors.css">'
@@ -177,7 +177,7 @@ def steps_html(steps):
             bid = f"cx-box-{_box_n[0]}"
             url_cls = "" if " " in box else " cx-url"
             extra = (f'<div class="promptbox cx-box"><button class="copybtn" type="button" data-copy="{bid}">העתק</button>'
-                     f'<pre id="{bid}" class="ltr{url_cls}">{esc(box).replace("/", "/<wbr>") if url_cls else esc(box)}</pre></div>')
+                     f'<pre id="{bid}" class="ltr{url_cls}">{esc(box)}</pre></div>')
         out.append(f"<li>{ltr(text)}{extra}</li>")
     return '<ol class="steps">' + "".join(out) + "</ol>"
 
@@ -233,17 +233,15 @@ def hub():
     k = KPI
     kn = "".join(f"<li>{esc(n)}</li>" for n in k["notes"])
     kg = "".join(f"<li>{esc(n)}</li>" for n in k["gives"])
-    fan = "".join(f'<img src="../assets/connectors/{k}.webp" alt="" width="480" height="177">'
-                  for k in ("gmail", "zapier", "canva"))
     body = "\n".join([
         aurora_html(dim=True), '<div class="wrap">',
         topbar("../", "<span>קונקטורים</span>"),
         f"""<header class="hero hero-skill"><div class="hero-text">
   <h1 class="rise">קונקטורים ל-Claude</h1>
   <p class="sub rise">קונקטורים (חיבורים) מאפשרים ל-Claude לעבוד עם המייל, היומן, הקבצים והכלים שאתם כבר משתמשים בהם. לכל קונקטור: הסבר קצר, דוגמה ושלבי חיבור.</p>
-  <div class="cta rise"><a class="btn" href="#basics">הבסיס שכולם מכירים</a><a class="btn ghost" href="#special">K-φ לניתוח דוחות</a></div>
+  <div class="cta rise"><a class="btn" href="#basics">הבסיס שכולם מכירים</a></div>
 </div>
-<div class="cx-fan rise" aria-hidden="true">{fan}</div></header>""",
+</header>""",
         '<div class="cx-light">',
         f"""<section class="reveal" id="basics"><h2>הבסיס שכולם מכירים</h2>
 <p class="muted">החיבור הרגיל: ב-Claude נכנסים ל-Customize ואז Connectors, בוחרים את השירות, לוחצים Connect ומתחברים לחשבון.</p>
