@@ -14,7 +14,7 @@ GW = "https://support.claude.com/en/articles/10166901-use-google-workspace-conne
 BASIC = [
     {"icon": "✉️", "name": "Gmail",
      "what": "מחפש וקורא מיילים, מנסח טיוטות, ויכול לשלוח ולענות. כברירת מחדל Claude מבקש אישור לפני כל שליחה.",
-     "ask": "תמצא לי את המיילים מהספק האחרון על חשבונית שלא שולמה", "src": GW},
+     "ask": "תמצא לי את המייל האחרון מהספק על חשבונית שלא שולמה", "src": GW},
     {"icon": "📅", "name": "Google Calendar",
      "what": "מציג אירועים, יוצר ומעדכן פגישות, ומוצא זמן פנוי משותף למשתתפים.",
      "ask": "תמצא לי שעה פנויה השבוע לפגישת סגירת חודש עם שלושה משתתפים", "src": GW},
@@ -26,9 +26,11 @@ BASIC = [
      "ask": "תסכם לי את המיילים מהלקוח הזה ב-Outlook מהחודש האחרון",
      "src": "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365"},
 ]
-BASIC_NOTE = ("בחשבון Microsoft של עבודה או לימודים צריך קודם אישור חד-פעמי של מנהל ה-IT, "
-              "ובתוכניות Team ו-Enterprise בעל הארגון ב-Claude מפעיל את הקונקטור. "
-              "ב-Claude יש קונקטורים נוספים: אפשר לעבור על הרשימה ב-Customize ואז Connectors.")
+BASIC_NOTE = [
+    "בחשבון עבודה או לימודים, קודם צריך אישור חד-פעמי של מנהל ה-IT.",
+    "בתוכניות Team ו-Enterprise, בעל הארגון ב-Claude צריך להפעיל את הקונקטור.",
+    "ב-Claude יש קונקטורים נוספים: אפשר לעבור על הרשימה ב-Customize ואז Connectors.",
+]
 
 VENDORS = [
     {"icon": "⚡", "name": "Zapier", "page": "zapier/",
@@ -174,6 +176,7 @@ def topbar(prefix, here):
 def shell(title, desc, icon, body, prefix, path):
     html = page_shell(title, desc, icon, f"{prefix}assets/site.css", body,
                       [f"{prefix}assets/motion.js"], page_path=path)
+    html = html.replace("<body>", '<body class="cx">', 1)
     return html.replace("</head>", CSS_LINK.format(p=prefix) + "\n</head>", 1)
 
 
@@ -187,12 +190,12 @@ def hub():
         """<header class="hero hero-skill"><div class="hero-text">
   <div class="skill-icon rise" aria-hidden="true"><span>🔌</span></div>
   <h1 class="rise">קונקטורים ל-Claude</h1>
-  <p class="sub rise">מחברים את Claude למייל, ליומן, לקבצים ולכלים שאתם כבר עובדים איתם. כל קונקטור עם הסבר קצר, דוגמה ושלבי חיבור.</p>
+  <p class="sub rise">קונקטורים (חיבורים) מאפשרים ל-Claude לעבוד עם המייל, היומן, הקבצים והכלים שאתם כבר משתמשים בהם. לכל קונקטור: הסבר קצר, דוגמה ושלבי חיבור.</p>
 </div></header>""",
         f"""<section class="reveal"><h2>הבסיס שכולם מכירים</h2>
 <p class="muted">החיבור הרגיל: ב-Claude נכנסים ל-Customize ואז Connectors, בוחרים את השירות, לוחצים Connect ומתחברים לחשבון.</p>
 <ul class="cx-grid">{"".join(basic_card(c) for c in BASIC)}</ul>
-<p class="tag">{esc(BASIC_NOTE)}</p></section>""",
+<aside class="cx-callout"><h3>חשבון עבודה של Microsoft</h3><ul class="cx-warn">{"".join(f"<li>{esc(n)}</li>" for n in BASIC_NOTE)}</ul></aside></section>""",
         f"""<section class="reveal"><h2>כלים וספקים</h2>
 <p class="muted">Zapier ו-Composio מחברים אפליקציות רבות דרך חיבור אחד, ולכל אחד מהם יש דף משלו.</p>
 <ul class="cx-grid">{"".join(vendor_card(c) for c in VENDORS)}</ul></section>""",

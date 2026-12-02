@@ -24,3 +24,22 @@
 .cx-srcs{list-style:none; padding:0; margin:0}
 .cx-srcs li{margin:8px 0}
 @media (max-width:560px){.cx-grid{grid-template-columns:1fr}}
+
+/* review fixes */
+.cx .crumbs{font-size:1.05rem}
+.cx .crumbs a{display:inline-block; padding:10px 4px}
+.cx .tb{font-size:1rem; min-height:44px; padding:10px 18px; display:inline-flex; align-items:center}
+.cx .topbtns{gap:10px}
+.cx .hero-skill{padding-bottom:6px; margin-bottom:0}
+.cx .hero-skill .sub{margin-bottom:8px}
+.cx .hero + section{margin-top:-8px}
+.cx-d{color:#b8bcc8; font-size:1rem; line-height:1.6}
+.cx .muted{color:#b8bcc8; font-size:1rem}
+.cx-ask{font-size:1rem}
+.cx-note{color:#b8bcc8; font-size:.98rem}
+.cx-src{font-size:1rem; padding:10px 0; display:inline-block; min-height:44px}
+.cx-how summary{font-size:1.02rem; padding:12px 0; min-height:44px}
+.cx-callout{background:var(--card-2); border:1px solid #3a4150; border-radius:var(--radius); padding:14px 18px; margin-top:6px}
+.cx-callout h3{margin:0 0 6px; font-size:1.05rem; color:var(--gold)}
+.cx-warn{font-size:1rem; color:#d5d8e0}
+.cx-srcs a{font-size:1rem; display:inline-block; padding:8px 0}
