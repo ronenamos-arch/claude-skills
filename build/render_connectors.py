@@ -221,9 +221,29 @@ def cta_html(prefix):
     return freebies_html(cat.get("freebies", []), prefix) + course_cards_html(cat.get("course_cards", []), prefix)
 
 
+GUMROAD_URL = "https://ronenamos.gumroad.com/"
+WA_URL = "https://chat.whatsapp.com/F1Y1Q35QIZ3L6rcrXuEnNN"
+
+
+def cx_buttons():
+    return ('<div class="topbtns">'
+            f'<a class="tb tb-solid" href="{GUMROAD_URL}" target="_blank" rel="noopener">המדריכים והטמפלטים שלי</a>'
+            '<a class="tb tb-outline" href="#my-courses">הקורסים שלי</a>'
+            '<a class="tb tb-outline" href="#free-guides">מדריכים חינמיים</a></div>')
+
+
+def community_html():
+    return f"""<section class="cx-community reveal"><div class="cx-comm-in">
+  <p class="cx-comm-eyebrow">AI Finance Transformation</p>
+  <h2>הקהילה בוואטסאפ</h2>
+  <p>קהילת וואטסאפ חינמית של אנשי כספים שעובדים עם AI.</p>
+  <a class="btn cx-wa" href="{WA_URL}" target="_blank" rel="noopener">להצטרפות לקהילה בוואטסאפ</a>
+</div></section>"""
+
+
 def topbar(prefix, here):
     return f"""<div class="topbar rise"><nav class="crumbs"><a href="{prefix}">→ כל הסקילים</a>
-  <span class="sep">/</span> {here}</nav>{topbar_buttons_html()}</div>"""
+  <span class="sep">/</span> {here}</nav>{cx_buttons()}</div>"""
 
 
 def shell(title, desc, icon, body, prefix, path):
@@ -241,7 +261,8 @@ def hub():
     body = "\n".join([
         aurora_html(dim=True), '<div class="wrap">',
         topbar("../", "<span>קונקטורים</span>"),
-        f"""<header class="hero hero-skill"><div class="hero-text">
+        f"""<header class="hero hero-skill cx-hero"><figure class="cx-banner" aria-hidden="true"><img src="../assets/connectors/banner.webp" width="820" height="528" alt=""></figure><div class="hero-text">
+  <p class="eyebrow rise">AI Finance Transformation</p>
   <h1 class="rise">קונקטורים ל-Claude</h1>
   <p class="sub rise">קונקטורים (חיבורים) מאפשרים ל-Claude לעבוד עם המייל, היומן, הקבצים והכלים שאתם כבר משתמשים בהם. לכל קונקטור: הסבר קצר, דוגמה ושלבי חיבור.</p>
   <div class="cta rise"><a class="btn" href="#basics">הבסיס שכולם מכירים</a></div>
@@ -267,7 +288,7 @@ def hub():
   <p>{src_link(k['src'], 'התיעוד של K-φ')}</p>
 </div></section>""",
         '</div>',
-        cta_html("../"), footer_html(rights=True), "</div>",
+        community_html(), cta_html("../"), footer_html(rights=True), "</div>",
     ])
     write_text(OUT / "index.html", shell(
         f"קונקטורים ל-Claude · {COMMUNITY_NAME}",
@@ -284,7 +305,8 @@ def detail(p):
     body = "\n".join([
         aurora_html(dim=True), '<div class="wrap">',
         topbar("../../", f'<a href="../">קונקטורים</a> <span class="sep">/</span> <span>{esc(p["name"])}</span>'),
-        f"""<header class="hero hero-skill"><div class="hero-text">
+        f"""<header class="hero hero-skill cx-hero"><figure class="cx-banner" aria-hidden="true"><img src="../assets/connectors/banner.webp" width="820" height="528" alt=""></figure><div class="hero-text">
+  <p class="eyebrow rise">AI Finance Transformation</p>
   <h1 class="rise">{esc(p['name'])} ב-Claude</h1>
   <p class="sub rise">{esc(p['tagline'])}</p>
   <div class="cta rise"><a class="btn" href="#connect">איך מחברים</a>

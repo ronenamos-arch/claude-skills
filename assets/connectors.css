@@ -116,3 +116,38 @@ body.cx .cx-box{display:flex; flex-direction:column; align-items:flex-start; gap
 body.cx .cx-box .copybtn{position:static; display:block; margin:0}
 body.cx .cx-box pre,body.cx pre.cx-url{padding:0 !important; margin:0; width:100%}
 .cx-docs .cx-src{display:inline-block; padding:6px 0; min-height:0}
+
+/* ---- v6 redesign ---- */
+.cx-hero{position:relative; max-width:none; padding-top:10px; min-height:300px}
+.cx-hero .hero-text{position:relative; z-index:1; max-width:640px}
+.cx-banner{margin:0 0 -34px; line-height:0; -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent); mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+.cx-banner img{width:100%; max-width:430px; height:auto; display:block; margin-inline:auto; filter:drop-shadow(0 10px 40px rgba(130,90,255,.25))}
+@media (min-width:860px){
+  .cx-hero{padding-top:36px}
+  .cx-banner{position:absolute; left:0; top:18px; width:46%; margin:0; z-index:0;
+    -webkit-mask-image:linear-gradient(to right,#000 55%,transparent); mask-image:linear-gradient(to right,#000 55%,transparent)}
+  .cx-banner img{max-width:none; width:100%; margin:0}
+  .cx-hero .hero-text{margin-inline-start:auto; width:54%; max-width:none}
+}
+.cx-hero h1{font-size:clamp(2rem,6vw,3.2rem)}
+.cx-hero .eyebrow{color:var(--gold); font-weight:700; letter-spacing:.04em}
+.cx-community{margin:34px 0 10px}
+.cx-comm-in{border-radius:24px; padding:30px 24px; text-align:center; color:#fff;
+  background:radial-gradient(120% 140% at 85% 0%,rgba(37,211,102,.28),transparent 55%),linear-gradient(160deg,#17202a,#0d1117);
+  border:1px solid rgba(37,211,102,.35)}
+.cx-comm-eyebrow{color:#7ee2a8; font-weight:700; font-size:.85rem; margin:0 0 6px; letter-spacing:.06em}
+.cx-comm-in h2{margin:0 0 8px; font-size:1.6rem}
+.cx-comm-in p{margin:0 auto 18px; max-width:46ch; color:#c9d1d9}
+.cx-wa{background:#25d366; color:#06210f; font-weight:700}
+.cx-wa:hover{filter:brightness(1.06)}
+.cx-card{transition:transform .2s, box-shadow .2s}
+@media (hover:hover){.cx-card:hover{transform:translateY(-3px); box-shadow:0 16px 36px rgba(20,16,40,.16)}}
+/* ---- v6b fixes ---- */
+body.cx .topbtns{flex-wrap:wrap; gap:8px}
+body.cx header.cx-hero{max-width:none !important; width:100%}
+.cx-banner{-webkit-mask-image:radial-gradient(ellipse 62% 66% at 50% 48%,#000 55%,transparent 100%) !important; mask-image:radial-gradient(ellipse 62% 66% at 50% 48%,#000 55%,transparent 100%) !important}
+@media (min-width:860px){
+  .cx-banner{width:44%; left:0; -webkit-mask-image:radial-gradient(ellipse 62% 66% at 40% 50%,#000 55%,transparent 100%) !important; mask-image:radial-gradient(ellipse 62% 66% at 40% 50%,#000 55%,transparent 100%) !important}
+  body.cx .cx-hero .hero-text{width:52%}
+}
+@media (min-width:860px){ body.cx .cx-hero .hero-text{margin-inline-start:0 !important; margin-inline-end:auto} body.cx .cx-hero{min-height:340px} .cx-banner{top:8px}}
