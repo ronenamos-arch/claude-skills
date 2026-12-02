@@ -17,7 +17,7 @@
 .cx-link:hover{border-color:var(--gold)}
 .cx-cover{position:absolute; inset:0; z-index:1; border-radius:inherit}
 .cx-go{margin-top:auto; padding-top:6px; color:var(--gold); font-weight:600}
-.cx-special{border-color:#4a3f1c; background:linear-gradient(160deg,#241f12 0%,var(--card) 60%)}
+.cx-kcard{background:var(--card)}
 .cx-big{font-size:1.5rem; font-weight:800; margin:0 0 8px}
 .cx-warn{padding-inline-start:20px; margin:8px 0}
 .cx-warn li{margin:6px 0}
@@ -47,3 +47,7 @@
 .cx-box pre{white-space:pre-wrap; word-break:break-word; direction:ltr; text-align:left; font-size:.9rem; margin:8px 0 0}
 .cx-box .copybtn{margin-top:10px; min-height:40px}
 .cx-box pre.cx-url{white-space:normal; word-break:normal; overflow-wrap:normal; font-size:.85rem}
+
+.cx-how summary{min-height:40px; padding:8px 0}
+.cx-src{min-height:40px; padding:6px 0 4px}
+.cx-card .cx-how{margin-bottom:0}

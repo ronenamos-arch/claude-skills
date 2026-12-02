@@ -86,26 +86,26 @@
 </li><li class="cx-card reveal">
   <span class="cx-ic" aria-hidden="true">🐙</span>
   <span class="cx-t">GitHub</span>
-  <span class="cx-d">מוסיף ל-⁠Claude ריפו לשיחה או לפרויקט, כדי שיענה על שאלות עם הקוד מולו.</span>
+  <span class="cx-d">מוסיף ל-⁠Claude מאגר קוד (repo) לשיחה או לפרויקט, כדי שיוכל לענות על שאלות על הקוד.</span>
   <details class="cx-how"><summary>איך מחברים</summary><ol class="steps"><li>ב-⁠Claude פותחים את דף האינטגרציה של GitHub ולוחצים Connect או Add</li><li>בשיחה לוחצים על + ואז Add from GitHub</li><li>בוחרים ריפו ושולחים שאלה</li></ol>
     <span class="cx-ask">לדוגמה: "תסביר לי מה עושה הריפו הזה ואיפה הלוגיקה של הדוחות"</span><span class="cx-note">Claude קורא שמות קבצים ותוכן בלבד. הוא לא רואה היסטוריית קומיטים, Pull Requests או Issues. לעריכת קוד ולפתיחת Pull Requests משתמשים ב-⁠Claude Code.</span></details>
   <a class="cx-src" href="https://claude.com/docs/connectors/github" target="_blank" rel="noopener">מקור רשמי ↗</a>
 </li><li class="cx-card reveal">
   <span class="cx-ic" aria-hidden="true">📓</span>
   <span class="cx-t">NotebookLM</span>
-  <span class="cx-d">גוגל מפעילה שרת MCP רשמי למחברות (Gemini Notebook API): יצירת מחברות והוספת מקורות אליהן.</span>
+  <span class="cx-d">גוגל מציעה שרת MCP רשמי ליצירת מחברות והוספת מקורות אליהן. שם ה-⁠API אצל גוגל: Gemini Notebook API</span>
   <details class="cx-how"><summary>איך מחברים</summary><ol class="steps"><li>מפעילים את ה-⁠API בפרויקט Google Cloud</li><li>נכנסים עם חשבון גוגל אישי ומנפיקים טוקן עם ההרשאה notebook</li><li>מוסיפים את השרת notebook.googleapis.com/mcp לכלי שתומך ב-⁠MCP, למשל Claude Code</li></ol>
-    <span class="cx-ask">לדוגמה: "תיצור מחברת חדשה ותוסיף אליה את הכתובת הזו כמקור"</span><span class="cx-note">זו הגדרה למפתחים, לא כפתור אחד. לפי התיעוד חשבונות Google Workspace עדיין לא נתמכים, וצריך שהחשבון נכנס פעם אחת ל-⁠notebook.google.com.</span></details>
+    <span class="cx-ask">לדוגמה: "תיצור מחברת חדשה ותוסיף אליה את הכתובת הזו כמקור"</span><span class="cx-note">ההגדרה מיועדת למפתחים ודורשת פרויקט Google Cloud. לפי התיעוד נדרש חשבון גוגל אישי, וחשבונות Workspace עדיין לא נתמכים.</span></details>
   <a class="cx-src" href="https://developers.google.com/notebook/docs/mcp" target="_blank" rel="noopener">מקור רשמי ↗</a>
 </li></ul></section>
 <section class="reveal" id="special"><h2>מיוחד: K-φ לניתוח דוחות כספיים</h2>
-<div class="card cx-special">
+<div class="card cx-kcard">
   <p class="cx-big"><span aria-hidden="true">📊</span> K-φ</p>
-  <p>מנוע חישוב שמקבל יומן ראשי או מאזן בוחן ומחזיר דוחות ומדדים כספיים. לפי K-φ, המספרים מגיעים ממנוע חישוב קבוע ולא מהערכה של המודל.</p>
-  <h3>מה מקבלים</h3><ul class="checks"><li>דוח רווח והפסד, מאזן ותזרים</li><li>20 מדדים ומעלה, למשל EBITDA, DSO ו-⁠DPO</li><li>בדיקת קובננטים בנקאיים והסבר נוסחה לכל מדד</li></ul>
+  <p>לפי K-φ, זה מנוע חישוב שמקבל ייצוא חשבונאי (יומן ראשי או מאזן בוחן) ומחזיר דוחות ומדדים כספיים בתוך השיחה.</p>
+  <h3>מה הוא עושה</h3><ul class="checks"><li>לפי K-φ: דוח רווח והפסד ומאזן, ויותר מ-20 מדדים (KPI)</li><li>לפי K-φ: בדיקת קובננטים בנקאיים לפי ספים שמגדירים</li><li>לפי K-φ: הסבר לכל מדד, עם הנוסחה והחשבונות שמאחוריו</li><li>לפי K-φ: המספרים מחושבים במנוע קבוע, ואותו קובץ נותן אותן תוצאות בכל פעם</li></ul>
   <h3>איך מחברים</h3><ol class="steps"><li>ב-⁠Claude נכנסים ל-⁠Customize ואז Connectors</li><li>לוחצים Add custom connector ומדביקים את הכתובת הזו:<div class="promptbox cx-box"><button class="copybtn" type="button" data-copy="cx-box-1">העתק</button><pre id="cx-box-1" class="ltr cx-url">https:/<wbr>/<wbr>mcp.k-phi.com/<wbr>mcp</pre></div></li><li>מדביקים יומן ראשי בשיחה ומבקשים ניתוח</li></ol>
   <p class="say">"הנה היומן הראשי שלי, תחשב לי מדדי נזילות ותבדוק קובננטים בנקאיים"</p>
-  <h3>מה כדאי לדעת לפני</h3><ul class="cx-warn"><li>בלי חשבון ובלי מפתח. נתוני הניתוח נמחקים אחרי 24 שעות, אלא אם מאשרים מייל.</li><li>הקובץ עובר דרך Claude לפני שהוא מגיע ל-⁠K-φ. לפני העלאת נתוני לקוח אמיתיים כדאי לבדוק מדיניות פרטיות.</li><li>בבדיקה שלנו על ספר חשבונות ישראלי סינתטי, עם שמות חשבונות בעברית הסיווג נכשל. עם שמות באנגלית הכול עבד. פורמטים של פריוריטי וחשבשבת לא נבדקו.</li><li>בחברות עם כמה ישויות הסכום הוא חיבור פשוט, בלי המרת מטבע ובלי ביטול עסקאות בין-חברתיות.</li><li>המספרים הם נקודת פתיחה. בודקים אותם לפני שמסתמכים עליהם.</li></ul>
+  <h3>מה כדאי לדעת לפני</h3><ul class="cx-warn"><li>לפי K-φ: אין צורך בחשבון או במפתח. כל ניתוח נשמר 24 שעות ואז נמחק, אלא אם מאשרים מייל.</li><li>הקובץ עובר דרך Claude לפני שהוא מגיע ל-⁠K-φ. לפני העלאת נתוני לקוח אמיתיים כדאי לבדוק את מדיניות הפרטיות.</li><li>כרגע עובד טוב יותר עם שמות חשבונות באנגלית.</li><li>לפי K-φ: בקובץ עם כמה חברות הסכום הוא חיבור פשוט, בלי המרת מטבע ובלי ביטול עסקאות בין-חברתיות.</li></ul>
   <p><a class="cx-src" href="https://k-phi.com/mcp" target="_blank" rel="noopener">התיעוד של K-φ ↗</a></p>
 </div></section>
 <section class="freebies" id="free-guides" aria-labelledby="freebies-h">
