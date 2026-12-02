@@ -76,6 +76,12 @@ curl -fsSL https://ronenamos-arch.github.io/claude-skills/install.sh | bash -s -
 
 - [שורה תחתונה של עשר שניות בכל תשובה](https://ronenamos-arch.github.io/claude-skills/skills/tldr/): התשובה המלאה נשארת כמו שהיא, ואחריה קו מפריד וסיכום קצר של ההחלטות.
 
+## סקיל חדש: שומר המסלול
+
+נוסף סקיל אחד, עם דף הסבר בעברית וחבילת התקנה. בסך הכול: 52 סקילים.
+
+- [שומר המסלול: לדעת מתי Claude מאבד את ההנחיות](https://ronenamos-arch.github.io/claude-skills/skills/chat-brief/): סימן קבוע בתחילת כל תשובה, בדיקת המשכיות והעברה לשיחה חדשה.
+
 ## קרדיט
 
 המרכז מבוסס על [מרכז הסקילים של קהילת בין קודש לקלוד](https://github.com/hiyabh/claude-skills),

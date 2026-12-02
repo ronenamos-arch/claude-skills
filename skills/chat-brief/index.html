@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שומר המסלול: לדעת מתי Claude מאבד את ההנחיות - סקיל ל-Claude Code · AI Finance Transformation</title>
+<meta name="description" content="סימן קבוע בתחילת כל תשובה מראה שההנחיות וההקשר עדיין מחזיקים. כשהוא נעלם, מעבירים לשיחה חדשה.">
+<meta property="og:title" content="שומר המסלול: לדעת מתי Claude מאבד את ההנחיות - סקיל ל-Claude Code · AI Finance Transformation">
+<meta property="og:description" content="סימן קבוע בתחילת כל תשובה מראה שההנחיות וההקשר עדיין מחזיקים. כשהוא נעלם, מעבירים לשיחה חדשה.">
+<meta property="og:url" content="https://ronenamos-arch.github.io/claude-skills/skills/chat-brief/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="AI Finance Transformation - סקילים ל-Claude Code">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧭%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css?v=b1d1c5ff">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.motionReady)document.documentElement.classList.remove('js')},2500)</script>
+<script src="../../assets/motion.js?v=8b14141c" defer></script>
+</head>
+<body>
+<div class="aurora dim" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+<div class="topbar rise"><nav class="crumbs"><a href="../../">→ כל הסקילים</a>
+  <span class="sep">/</span> <span>עבודה עם קלוד</span></nav><div class="topbtns"><a class="tb tb-solid" href="#my-courses">הקורסים שלי</a><a class="tb tb-outline" href="#free-guides">מדריכים חינמיים</a></div></div>
+<header class="hero hero-skill"><div class="hero-text">
+  
+  <h1 class="rise">שומר המסלול: לדעת מתי Claude מאבד את ההנחיות</h1>
+  <p class="sub rise">סימן קבוע בתחילת כל תשובה מראה שההנחיות וההקשר עדיין מחזיקים. כשהוא נעלם, מעבירים לשיחה חדשה.</p>
+  <div class="cta rise">
+    <a class="btn" href="#install">איך מתקינים</a>
+    <a class="btn ghost" href="https://github.com/ronenamos-arch/claude-skills/tree/main/src/chat-brief">הקבצים ב-GitHub</a>
+  </div></div></header>
+<section class="reveal"><h2>מה זה עושה</h2>
+<div class="card prose"><p>בשיחה ארוכה Claude מפסיק בשקט להחזיק את מה שביקשתם בהתחלה: פורמט, מטבע, שמות שאסור להציג. הסקיל מוסיף בתחילת כל תשובה סימן קבוע, ברירת המחדל היא [CHECK]. כל עוד הסימן מופיע, הכלל שהגדרתם עדיין מתקיים. כשהוא נעלם, זה האות לעצור ולבדוק.</p><p>יש גם בדיקת המשכיות לפי בקשה: Claude כותב בקצרה את המטרה, האילוצים, ההחלטה האחרונה שאושרה והצעד הבא, ומסמן מה חסר או סותר. ואם השיחה כבר לא מחזיקה, הוא מכין תקציר העברה לשיחה חדשה, עם ההחלטות, הקבצים והשאלות הפתוחות. אתם עוברים עליו לפני שמדביקים.</p><h3>מתי זה שימושי</h3><ul class="checks"><li>שיחה ארוכה על דוח תזרים חודשי, עם כלל קבוע: סכומים בשקלים ובאלפים</li><li>בדיקת מסמך עם הנחיה לא להציג שמות לקוחות</li><li>העברת עבודה על תחשיב לשיחה חדשה בלי לאבד את ההחלטות שכבר אושרו</li></ul></div></section>
+<section class="reveal"><h2>מה אומרים לקלוד</h2>
+<p class="muted">אין פקודות ללמוד. אחרי ההתקנה פשוט כותבים לקלוד משפט כמו:</p>
+<ul class="says"><li class="say reveal">"תתחיל כל תשובה ב-[CHECK]"</li><li class="say reveal">"בדיקת המשכיות"</li><li class="say reveal">"העברה לשיחה חדשה"</li></ul></section>
+<section class="reveal"><h2>דוגמה</h2>
+<div class="ba"><div class="card"><h3>מה נותנים</h3><div class="sample">תתחיל כל תשובה ב-[CHECK]. אנחנו מכינים דוח תזרים חודשי: סכומים בשקלים ובאלפים, בלי שמות לקוחות. (נתונים לדוגמה)</div></div>
+<div class="card after"><h3>מה מקבלים</h3><div class="sample">כל תשובה נפתחת ב-[CHECK], ורק אחר כך התוכן. אם באחת התשובות הסימן חסר, מבקשים בדיקת המשכיות: Claude כותב מה המטרה, מה האילוצים (שקלים באלפים, בלי שמות לקוחות), מה ההחלטה האחרונה שאושרה ומה הצעד הבא. (דוגמה עם נתונים מומצאים)</div></div></div>
+</section>
+<section class="reveal"><h2>מה צריך שיהיה מותקן</h2>
+<div class="card"><div class="table-scroll"><table class="tbl"><tr><th>מה</th><th>למה / הערה</th></tr><tr><td><b>שום דבר מעבר ל-Claude</b></td><td>הסקיל לא שומר קבצים וזיכרון בעצמו. תקציר ההעברה נשמר בקובץ רק אם ביקשתם.</td></tr></table></div><p class="tag"><b>לתשומת לבך:</b> הסימן מראה שהכלל שהוגדר עדיין מתקיים. הוא לא מוכיח שהתשובה נכונה ולא מודד כמה זיכרון נשאר. נבדק בשיחה אחת בעברית ב-Claude באתר, עם ארבע ההנחיות מהמדריך ומעבר לשיחה חדשה. לא נבדק כסקיל מותקן, בשיחות ארוכות מאוד או עם קבצים מצורפים. סיכום העברה יכול להעביר טעות הלאה, ולכן משווים אותו להנחיות המקוריות לפני השימוש.</p></div></section>
+<section id="install" class="reveal"><h2>התקנה בהדבקה אחת</h2>
+<p>פותחים את Claude Code, מדביקים את הבלוק הבא, והוא מתקין הכול לבד:</p>
+<div class="card promptbox">
+  <button class="copybtn" type="button" data-copy="prompt">העתק</button>
+<pre id="prompt">הי קלוד! התקן לי בבקשה את הסקיל &quot;שומר המסלול: לדעת מתי Claude מאבד את ההנחיות&quot; (chat-brief).
+1. זהה את מערכת ההפעלה שלי ואת התיקייה ~/.claude/skills/ (ב-Windows: C:\Users\&lt;user&gt;\.claude\skills\). צור אותה אם אינה קיימת.
+2. הורד את החבילה: https://ronenamos-arch.github.io/claude-skills/dl/chat-brief.tar.gz
+3. חלץ ממנה את התיקייה skills/chat-brief אל ~/.claude/skills/chat-brief. אם כבר קיים סקיל בשם הזה - שאל אותי לפני שאתה דורס.
+4. בדוק אם מותקנים אצלי: שום דבר מעבר ל-Claude. אם חסר משהו - תגיד לי בדיוק מה להתקין ותציע להתקין בעצמך.
+5. הסבר לי בקצרה איך מפעילים - למשל שאני פשוט אומר: &quot;תתחיל כל תשובה ב-[CHECK]&quot;.</pre>
+</div>
+<details class="alt"><summary>מעדיף טרמינל? (Git Bash / Mac / Linux)</summary>
+<div class="card promptbox">
+  <button class="copybtn" type="button" data-copy="cmd">העתק</button>
+<pre id="cmd" class="ltr">curl -fsSL https://ronenamos-arch.github.io/claude-skills/install.sh | bash -s -- chat-brief</pre>
+</div>
+<p class="muted">או <a href="../../dl/chat-brief.tar.gz">הורדה ידנית של החבילה</a> וחילוץ אל <code>~/.claude/skills/</code>.</p>
+</details></section>
+<nav class="back"><a class="btn ghost" href="../../">→ לכל הסקילים</a></nav>
+<section class="freebies" id="free-guides" aria-labelledby="freebies-h">
+<p class="sec-eyebrow reveal">מתנות מרונן</p>
+<h2 id="freebies-h" class="sec-title reveal">משאבים חינמיים להורדה</h2>
+<p class="muted reveal">מתנות דיגיטליות מהחנות של רונן ב-Gumroad: לוחצים, משאירים מייל והקובץ אצלכם. בלי תשלום, בלי מנוי.</p>
+<ul class="free-grid">
+<li class="freewrap reveal">
+  <a class="free-card" href="https://ronenamos.gumroad.com/l/25-gemini-skills" target="_blank" rel="noopener">
+    <span class="free-pic"><img src="../../assets/freebies/gemini-skills.webp" alt="עטיפת חבילת 25 הסקילים ל-Gemini" loading="lazy">
+      <span class="free-badge">חינם</span></span>
+    <span class="free-t">25 Gemini Skills ומדריך יישומי</span>
+    <span class="free-d">25 סקילים מוכנים להורדה ושימוש מיידי עם Google Gemini: אוטומציות, סוכנים, ניתוח דאטה ופרודוקטיביות.</span>
+    <span class="free-cta">הורדה חינמית מיידית ←</span>
+  </a>
+</li>
+<li class="freewrap reveal">
+  <a class="free-card" href="https://ronenamos.gumroad.com/l/cfo-dashboard" target="_blank" rel="noopener">
+    <span class="free-pic"><img src="../../assets/freebies/cfo-dashboard.webp" alt="דשבורד CFO אינטראקטיבי עם גרפים וכרטיסי KPI" loading="lazy">
+      <span class="free-badge">חינם</span></span>
+    <span class="free-t">דשבורד CFO אינטראקטיבי</span>
+    <span class="free-d">מרכז שליטה פיננסי חי שנבנה ב-Claude: תזרים 13 שבועות, תרחישי מה-אם עם סליידרים והפרומפט המלא.</span>
+    <span class="free-cta">הורדה חינמית מיידית ←</span>
+  </a>
+</li>
+<li class="freewrap reveal">
+  <a class="free-card" href="https://ronenamos.gumroad.com/l/50-copilot" target="_blank" rel="noopener">
+    <span class="free-pic"><img src="../../assets/freebies/copilot-50.webp" alt="עטיפת קובץ 50 ההנחיות ל-Copilot בפיננסים" loading="lazy">
+      <span class="free-badge">חינם</span></span>
+    <span class="free-t">50 הנחיות Copilot לפיננסים</span>
+    <span class="free-d">פרומפטים מוכנים ל-Excel, Outlook, Word, PowerPoint ו-Teams - אוטומציה של משימות כספים שגרתיות.</span>
+    <span class="free-cta">הורדה חינמית מיידית ←</span>
+  </a>
+</li>
+<li class="freewrap reveal">
+  <a class="free-card" href="https://ronenamos.gumroad.com/l/GPT-100" target="_blank" rel="noopener">
+    <span class="free-pic"><img src="../../assets/freebies/chatgpt-flows.webp" alt="עטיפת מדריך זרימות העבודה ב-ChatGPT" loading="lazy">
+      <span class="free-badge">חינם</span></span>
+    <span class="free-t">זרימות עבודה מבוססות פרויקטים ב-ChatGPT</span>
+    <span class="free-d">100 דרכים מעשיות לניסוי ויישום ב-ChatGPT: זרימות עבודה שלמות, ניתוח נתונים, אוטומציה ובקרה עסקית.</span>
+    <span class="free-cta">הורדה חינמית מיידית ←</span>
+  </a>
+</li>
+<li class="freewrap reveal">
+  <a class="free-card" href="https://ronenamos.gumroad.com/l/audit-ai-junior-analyst" target="_blank" rel="noopener">
+    <span class="free-pic"><img src="../../assets/freebies/audit-junior.webp" alt="עטיפת המדריך לביקורת תוצרי AI" loading="lazy">
+      <span class="free-badge">חינם</span></span>
+    <span class="free-t">לבדוק AI כמו שבודקים אנליסט ג&#x27;וניור</span>
+    <span class="free-d">המדריך הפרקטי לביקורת תוצרי AI בכספים: גילוי הזיות, בדיקות סבירות ופרוטוקול 4 העיניים.</span>
+    <span class="free-cta">הורדה חינמית מיידית ←</span>
+  </a>
+</li>
+</ul></section><section class="coursecards" id="my-courses" aria-labelledby="cc-h">
+<p class="sec-eyebrow reveal">הכשרה מעשית</p>
+<h2 id="cc-h" class="sec-title reveal">הקורסים של רונן</h2>
+<p class="muted reveal">רוצים ללכת עד הסוף? שני הקורסים המעשיים של רונן עמוס, רו"ח.</p>
+<ul class="cc-grid">
+<li class="cc-wrap reveal">
+  <a class="cc-card" href="https://www.ronenamoscpa.co.il/courses/sell-page" target="_blank" rel="noopener">
+    <span class="cc-pic"><img src="../../assets/freebies/course-claude.webp" alt="באנר קורס קלוד AI MASTER: קורס מעשי לאנשי כספים, 16 מודולים ו-200+ פרומפטים" loading="lazy"
+      style="object-position:center"></span>
+    <span class="cc-body">
+      <span class="cc-kicker">קורס</span>
+      <span class="cc-t">קורס קלוד AI MASTER</span>
+      <span class="cc-d">קורס AI לרואי חשבון ומנהלי כספים: שליטה מלאה ב-Claude לאוטומציה של מחלקת הכספים, מסגירת חודש מהירה ועד דשבורדים לדירקטוריון.</span>
+      <ul class="cc-facts"><li>16 מודולים מעשיים</li><li>200+ פרומפטים פיננסיים</li><li>ספריית Skills להורדה</li></ul>
+      <span class="cc-cta">לפרטים ולסילבוס המלא &larr;</span>
+    </span>
+  </a>
+</li>
+<li class="cc-wrap reveal">
+  <a class="cc-card" href="https://courses.aitransformation.co.il/" target="_blank" rel="noopener">
+    <span class="cc-pic"><img src="../../assets/freebies/course-copilot.webp" alt="רונן עמוס, Finance AI Transformation" loading="lazy"
+      style="object-position:center"></span>
+    <span class="cc-body">
+      <span class="cc-kicker">קורס</span>
+      <span class="cc-t">Microsoft 365 Copilot Masterclass</span>
+      <span class="cc-d">קורס Copilot לכספים: מאפס ידע ועד סוכני כספים אוטונומיים. ההכשרה המעשית שנבנתה על ידי רואה חשבון, ללא צורך בידע בקוד.</span>
+      <ul class="cc-facts"><li>8 מודולים ממוקדים</li><li>10+ שעות תוכן ותרגול</li><li>4 מעבדות אקסל להורדה</li></ul>
+      <span class="cc-cta">לפרטים על הקורס &larr;</span>
+    </span>
+  </a>
+</li>
+</ul></section>
+<footer class="foot">
+  <p><span class="brand">✨ AI Finance Transformation</span> ·
+     <a href="https://www.ronenamoscpa.co.il/courses/sell-page">קורס קלוד AI MASTER</a> ·
+     <a href="https://www.ronenamoscpa.co.il/">רונן עמוס, רו"ח - המומחה שלכם ל-AI וכספים</a> ·
+     <a href="https://github.com/ronenamos-arch/claude-skills">הקוד ב-GitHub</a></p>
+  <p>כל הזכויות שמורות ל-<bdi dir="ltr">AI FINANCE TRANSFORMATION</bdi></p>
+</footer>
+</div>
+</body>
+</html>
