@@ -144,7 +144,7 @@ def steps_html(steps):
             bid = f"cx-box-{_box_n[0]}"
             url_cls = "" if " " in box else " cx-url"
             extra = (f'<div class="promptbox cx-box"><button class="copybtn" type="button" data-copy="{bid}">העתק</button>'
-                     f'<pre id="{bid}" class="ltr{url_cls}">{esc(box)}</pre></div>')
+                     f'<pre id="{bid}" class="ltr{url_cls}">{esc(box).replace("/", "/<wbr>") if url_cls else esc(box)}</pre></div>')
         out.append(f"<li>{ltr(text)}{extra}</li>")
     return '<ol class="steps">' + "".join(out) + "</ol>"
 
