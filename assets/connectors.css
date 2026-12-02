@@ -151,3 +151,24 @@ body.cx header.cx-hero{max-width:none !important; width:100%}
   body.cx .cx-hero .hero-text{width:52%}
 }
 @media (min-width:860px){ body.cx .cx-hero .hero-text{margin-inline-start:0 !important; margin-inline-end:auto} body.cx .cx-hero{min-height:340px} .cx-banner{top:8px}}
+/* ---- v6c ---- */
+.cx-banner{-webkit-mask-image:none !important; mask-image:none !important; border-radius:22px; overflow:hidden; margin:6px 0 16px !important; border:1px solid rgba(255,255,255,.12); background:#000}
+.cx-banner img{filter:none; max-width:none !important; width:100% !important; border-radius:22px}
+.cx-hero .eyebrow{margin-top:4px}
+.cx-comm-in{text-align:start}
+.cx-comm-in p{margin-inline:0}
+.cx-light > section:first-child{padding-top:0}
+.cx-light > section:first-child h2{margin-top:0}
+@media (max-width:760px){
+  body.cx .topbtns{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  body.cx .topbtns .tb{justify-content:center; text-align:center}
+  body.cx .topbtns .tb-solid{grid-column:1/-1}
+  body.cx .free-grid{grid-template-columns:1fr !important}
+  .cx-light{padding-top:14px}
+}
+@media (min-width:860px){
+  .cx-hero{padding-top:30px; min-height:380px}
+  .cx-banner{top:30px !important; width:44%; left:0; margin:0 !important}
+  body.cx .cx-hero .hero-text{padding-top:34px}
+}
+@media (min-width:860px){.cx-hero{margin-bottom:22px}}

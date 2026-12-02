@@ -234,7 +234,7 @@ def cx_buttons():
 
 def community_html():
     return f"""<section class="cx-community reveal"><div class="cx-comm-in">
-  <p class="cx-comm-eyebrow">AI Finance Transformation</p>
+  <p class="cx-comm-eyebrow">קהילה</p>
   <h2>הקהילה בוואטסאפ</h2>
   <p>קהילת וואטסאפ חינמית של אנשי כספים שעובדים עם AI.</p>
   <a class="btn cx-wa" href="{WA_URL}" target="_blank" rel="noopener">להצטרפות לקהילה בוואטסאפ</a>
