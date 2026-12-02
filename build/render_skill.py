@@ -43,7 +43,7 @@ def header_html(page):
     if shot:
         media = (f'<a class="hero-shot rise{" tall" if shot.get("tall") else ""}" href="../../{esc(shot["src"])}" target="_blank" rel="noopener">'
                  f'<img src="../../{esc(shot["src"])}" alt="{esc(shot["alt"])}" width="900"></a>')
-        header = f'<header class="hero hero-skill hero-media{" hero-tall" if shot.get("tall") else ""}">{text}{media}</header>'
+        header = f'<header class="hero hero-skill hero-media{" hero-tall" if shot.get("tall") else ""}{" hero-wide" if shot.get("wide") else ""}">{text}{media}</header>'
     else:
         header = f'<header class="hero hero-skill">{text}</header>'
     from render_hub import topbar_buttons_html
@@ -98,7 +98,10 @@ def requires_html(page):
     body = (f'<div class="table-scroll"><table class="tbl"><tr><th>מה</th><th>למה / הערה</th></tr>{rows}</table></div>'
             if rows else "<p>שום דבר מעבר ל-Claude Code עצמו.</p>")
     caution = page.get("caution")
-    note = f'<p class="tag"><b>לתשומת לבך:</b> {esc(caution)}</p>' if caution else ""
+    if isinstance(caution, list):
+        note = "".join(f'<p class="tag">{"<b>לתשומת לבך:</b> " if i == 0 else ""}{esc(c)}</p>' for i, c in enumerate(caution))
+    else:
+        note = f'<p class="tag"><b>לתשומת לבך:</b> {esc(caution)}</p>' if caution else ""
     return f"""<section class="reveal"><h2>מה צריך שיהיה מותקן</h2>
 <div class="card">{body}{note}</div></section>"""
 
