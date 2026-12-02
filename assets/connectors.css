@@ -204,3 +204,5 @@ body.cx .cx-big{margin:0}
 body.cx .cx-kcard .cx-box,body.cx .cx-kcard .promptbox{width:100%; box-sizing:border-box}
 body.cx .btn{direction:rtl}
 body.cx .btn.ghost{display:inline-flex; flex-direction:row; direction:rtl; align-items:center; gap:8px}
+body.cx .cx-community{max-width:none}
+body.cx ol.steps li .cx-box{margin-inline-start:-44px; width:calc(100% + 44px); box-sizing:border-box}
