@@ -3,6 +3,7 @@
 Usage:  python build/render_connectors.py
 Standalone on purpose: build.py is not touched, so the skill pages stay as they are.
 """
+import re
 from common import (CATALOG, COMMUNITY_NAME, ROOT, aurora_html, esc, footer_html,
                     load_json, page_shell, write_text)
 from render_hub import course_cards_html, freebies_html, topbar_buttons_html
@@ -47,7 +48,7 @@ VENDORS = [
      "what": "מחפש, יוצר, ממלא ומייצא עיצובים ב-Canva ישירות מ-Claude, כולל יצירת עיצוב חדש.",
      "steps": ["ב-Claude נכנסים ל-Customize ואז Connectors", "מחפשים Canva ובוחרים בו", "מתחברים לחשבון Canva ומאשרים גישה"],
      "ask": "תיצור לי מצגת קצרה ב-Canva מהסיכום הזה",
-     "note": "שלבי החיבור כלליים, כמו בשאר הקונקטורים בספרייה. הדף של Canva ב-Claude לא מפרט אותם.",
+     "note": "החיבור הוא כמו בשאר הקונקטורים בספרייה.",
      "src": "https://claude.com/marketplace/connectors/canva"},
     {"icon": "🐙", "name": "GitHub",
      "what": "מוסיף ל-Claude ריפו לשיחה או לפרויקט, כדי שיענה על שאלות עם הקוד מולו.",
@@ -68,7 +69,7 @@ KPI = {
     "what": "מנוע חישוב שמקבל יומן ראשי או מאזן בוחן ומחזיר דוחות ומדדים כספיים. לפי K-φ, המספרים מגיעים ממנוע חישוב קבוע ולא מהערכה של המודל.",
     "gives": ["דוח רווח והפסד, מאזן ותזרים", "20 מדדים ומעלה, למשל EBITDA, DSO ו-DPO", "בדיקת קובננטים בנקאיים והסבר נוסחה לכל מדד"],
     "ask": "הנה היומן הראשי שלי, תחשב לי מדדי נזילות ותבדוק קובננטים בנקאיים",
-    "steps": ["ב-Claude נכנסים ל-Customize ואז Connectors", "לוחצים Add custom connector ומדביקים את הכתובת https://mcp.k-phi.com/mcp", "מדביקים יומן ראשי בשיחה ומבקשים ניתוח"],
+    "steps": ["ב-Claude נכנסים ל-Customize ואז Connectors", ("לוחצים Add custom connector ומדביקים את הכתובת הזו:", "https://mcp.k-phi.com/mcp"), "מדביקים יומן ראשי בשיחה ומבקשים ניתוח"],
     "notes": [
         "בלי חשבון ובלי מפתח. נתוני הניתוח נמחקים אחרי 24 שעות, אלא אם מאשרים מייל.",
         "הקובץ עובר דרך Claude לפני שהוא מגיע ל-K-φ. לפני העלאת נתוני לקוח אמיתיים כדאי לבדוק מדיניות פרטיות.",
@@ -85,13 +86,13 @@ COMPOSIO = {
     "what": ["Composio Connect הוא שרת MCP אחד (connect.composio.dev/mcp). לפי התיעוד שלהם הוא נותן גישה ליותר מ-1,500 אפליקציות, למשל Gmail, Notion, Slack, GitHub ו-Linear.",
              "במקום להציג ל-Claude כל כלי של כל אפליקציה, הוא חושף 7 כלי ניהול שמגלים מה זמין, מאשרים אפליקציה לפי הצורך ומריצים פעולות. בפעם הראשונה שאפליקציה נדרשת, Composio יוצר קישור התחברות שמאשרים בדפדפן, ומשם החיבור נשמר."],
     "steps": ["ב-Claude נכנסים ל-Settings ואז Connectors ואז Add custom connector (בדסקטופ גם דרך + בשדה ההודעה)",
-              "כותבים בשם Composio ובכתובת https://connect.composio.dev/mcp ולוחצים Add",
+              ("בשדה השם כותבים Composio, ובשדה הכתובת מדביקים את הכתובת הזו. אחר כך לוחצים Add:", "https://connect.composio.dev/mcp"),
               "נפתח חלון בדפדפן: נכנסים ל-Composio ומאשרים. אחר כך מאשרים כל אפליקציה בנפרד כש-Claude מבקש אותה"],
     "ask": "תחפש בג'ימייל חשבוניות ספקים שלא שולמו ותכין לי רשימה",
-    "ask_note": "זו דוגמה לניסוח. היא דורשת שהאפליקציות הרלוונטיות יחוברו דרך Composio, ולא הורצה כאן.",
+    "ask_note": "אפשר לשנות את הניסוח לפי מה שאתם צריכים. הדוגמה מניחה שהאפליקציות הרלוונטיות מחוברות דרך Composio.",
     "check": ["ב-Claude בחשבון Free אפשר להוסיף קונקטור מותאם אחד בלבד (לפי מרכז העזרה של Claude).",
               "כל אפליקציה שמחברים מקבלת הרשאות לפי מה שמאשרים בה. כדאי לעבור על ההרשאות לפני האישור.",
-              "מחירים ומגבלות שימוש של Composio לא מופיעים כאן. בודקים באתר שלהם."],
+              ("price", "מחירים ומגבלות שימוש של Composio: באתר של Composio", "https://composio.dev")],
     "sources": [("מדריך ההתחברות של Composio ל-Claude", "https://composio.dev/claude"),
                 ("התיעוד של Composio Connect", "https://docs.composio.dev/docs/composio-connect"),
                 ("קונקטורים מותאמים ב-Claude", "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities")],
@@ -102,16 +103,17 @@ ZAPIER = {
     "tagline": "מחברים את Claude ל-Zapier ומפעילים פעולות באפליקציות אחרות",
     "what": ["Zapier MCP מאפשר ל-Claude לבצע פעולות באפליקציות שמחוברות לחשבון Zapier שלך, למשל לשלוח מייל, ליצור משימה, לעדכן רשומה או לחפש נתונים.",
              "החיבור נעשה מתוך Claude: מוסיפים את הקונקטור של Zapier ומתחברים. בפעם הראשונה Zapier יוצר לך שרת ברירת מחדל בעצמו, ואין צורך ליצור אותו מראש."],
-    "steps": ["נכנסים ל-Claude ומבקשים: Connect to Zapier MCP for me. Claude יציג כרטיס של Zapier",
-              "לוחצים Connect בכרטיס, ובמסך ההרשאה של Zapier לוחצים Copy prompt ואז Continue",
-              "בוחרים את חשבון ה-Zapier (אם יש כמה), לוחצים Allow וחוזרים ל-Claude",
-              "מדביקים את הפרומפט שהועתק, והוא מריץ את ההתחלה של Zapier"],
+    "steps": [("בצ'אט חדש ב-Claude מדביקים את ההודעה הזו ושולחים. Claude יציג כרטיס של Zapier:",
+               "Connect to Zapier MCP for me. If I haven't already connected to Zapier, prompt me to install the connector. After the connector is installed, use the Zapier MCP list skills tool to find the onboarding skill then run it to set me up in a flash!"),
+              "בכרטיס של Zapier לוחצים Connect, ונפתח מסך ההרשאה של Zapier. שם קודם לוחצים Copy prompt (זה מעתיק הודעת התחלה, וכל עוד לא לחצתם עליו הכפתור Continue לא פעיל), ואז לוחצים Continue",
+              "בוחרים את חשבון ה-Zapier (אם יש כמה), לוחצים Allow וחוזרים אל Claude",
+              "מדביקים בשיחה את ההודעה שהעתקתם בשלב 2 ושולחים. Claude מתחיל להריץ את ההיכרות הראשונית של Zapier"],
     "ask": "תשלח לי תזכורת במייל כל פעם שנוספת שורה חדשה בגיליון ההוצאות",
-    "ask_note": "זו דוגמה לניסוח, ולא הורצה כאן. הפעולה האפשרית תלויה באפליקציות ובכלים שמופעלים בחשבון ה-Zapier שלך.",
+    "ask_note": "אפשר לשנות את הניסוח לפי מה שאתם צריכים. מה שאפשר לבצע תלוי באפליקציות ובכלים שמופעלים בחשבון ה-Zapier שלכם.",
     "check": ["צריך חשבון Zapier. אפשר לפתוח אחד בזמן ההתחברות. תוכנית Claude יכולה להיות כל תוכנית, כולל Free.",
-              "בתוכניות Team ו-Enterprise בעל הארגון ב-Claude מפעיל את Zapier קודם, וכל חבר מתחבר בנפרד.",
-              "חיבור אחד משרת את הצ'אט, Claude Desktop ו-Cowork. Cowork דורש תוכנית בתשלום.",
-              "מחירים ומגבלות שימוש של Zapier לא מופיעים כאן. בודקים באתר שלהם."],
+              "בתוכניות Team ו-Enterprise, בעל הארגון ב-Claude צריך להפעיל את Zapier קודם, וכל חבר מתחבר בנפרד.",
+              "חיבור אחד משרת את הצ'אט, את Claude Desktop ואת Cowork. השימוש ב-Cowork דורש תוכנית בתשלום.",
+              ("price", "מחירים ומגבלות שימוש של Zapier: באתר של Zapier", "https://zapier.com/mcp")],
     "sources": [("התחברות של Zapier MCP ל-Claude", "https://docs.zapier.com/mcp/get-started/connect/claude"),
                 ("Zapier MCP: התחלה מהירה", "https://docs.zapier.com/mcp/get-started/quickstart")],
 }
@@ -129,8 +131,21 @@ def ltr(text):
     return re.sub(r"(https?://[^\s<]+)", r'<bdi dir="ltr">\1</bdi>', esc(text))
 
 
+_box_n = [0]
+
+
 def steps_html(steps):
-    return '<ol class="steps">' + "".join(f"<li>{ltr(s)}</li>" for s in steps) + "</ol>"
+    out = []
+    for st in steps:
+        text, box = (st, None) if isinstance(st, str) else st
+        extra = ""
+        if box:
+            _box_n[0] += 1
+            bid = f"cx-box-{_box_n[0]}"
+            extra = (f'<div class="promptbox cx-box"><button class="copybtn" type="button" data-copy="{bid}">העתק</button>'
+                     f'<pre id="{bid}" class="ltr{' cx-url' if ' ' not in box else ''}">{esc(box)}</pre></div>')
+        out.append(f"<li>{ltr(text)}{extra}</li>")
+    return '<ol class="steps">' + "".join(out) + "</ol>"
 
 
 def basic_card(c):
@@ -176,6 +191,7 @@ def topbar(prefix, here):
 def shell(title, desc, icon, body, prefix, path):
     html = page_shell(title, desc, icon, f"{prefix}assets/site.css", body,
                       [f"{prefix}assets/motion.js"], page_path=path)
+    html = re.sub("([\u05d0-\u05ea])-(?=[A-Za-z\u03c6])", "\\1-\u2060", html)
     html = html.replace("<body>", '<body class="cx">', 1)
     return html.replace("</head>", CSS_LINK.format(p=prefix) + "\n</head>", 1)
 
@@ -220,7 +236,9 @@ def hub():
 def detail(p):
     srcs = "".join(f"<li>{src_link(u, esc(t))}</li>" for t, u in p["sources"])
     paras = "".join(f"<p>{esc(x)}</p>" for x in p["what"])
-    checks = "".join(f"<li>{esc(x)}</li>" for x in p["check"])
+    checks = "".join(
+        f'<li><a href="{esc(x[2])}" target="_blank" rel="noopener">{esc(x[1])} ↗</a></li>' if isinstance(x, tuple)
+        else f"<li>{esc(x)}</li>" for x in p["check"])
     body = "\n".join([
         aurora_html(dim=True), '<div class="wrap">',
         topbar("../../", f'<a href="../">קונקטורים</a> <span class="sep">/</span> <span>{esc(p["name"])}</span>'),

@@ -43,3 +43,7 @@
 .cx-callout h3{margin:0 0 6px; font-size:1.05rem; color:var(--gold)}
 .cx-warn{font-size:1rem; color:#d5d8e0}
 .cx-srcs a{font-size:1rem; display:inline-block; padding:8px 0}
+.cx-box{margin:10px 0 4px; background:var(--card-2); border-radius:12px; padding:4px 14px 12px; position:relative}
+.cx-box pre{white-space:pre-wrap; word-break:break-word; direction:ltr; text-align:left; font-size:.9rem; margin:8px 0 0}
+.cx-box .copybtn{margin-top:10px; min-height:40px}
+.cx-box pre.cx-url{white-space:nowrap; overflow-x:auto; font-size:.82rem}
