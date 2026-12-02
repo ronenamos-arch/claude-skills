@@ -260,10 +260,10 @@ def hub():
   {shot_html('K-φ', '../', True)}
   <p class="cx-big">{esc(k['name'])}</p>
   <p>{esc(k['what'])}</p>
-  <h3>מה הוא עושה (לפי K-φ)</h3><ul class="checks">{kg}</ul>
+  <h3>מה הוא עושה</h3><ul class="checks">{kg}</ul>
   <h3>איך מחברים</h3>{steps_html(k['steps'])}
   <p class="say">"{esc(k['ask'])}"</p>
-  <h3>מה כדאי לדעת לפני (לפי K-φ)</h3><ul class="cx-warn">{kn}</ul>
+  <h3>מה כדאי לדעת לפני</h3><ul class="cx-warn">{kn}</ul>
   <p>{src_link(k['src'], 'התיעוד של K-φ')}</p>
 </div></section>""",
         '</div>',

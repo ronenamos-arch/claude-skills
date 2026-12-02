@@ -274,7 +274,8 @@ def topbar_buttons_html():
 
 
 def hub_topbar_html():
-    return '<div class="topbar topbar-hub rise">' + topbar_buttons_html() + '</div>'
+    btns = topbar_buttons_html().replace('</div>', '<a class="tb tb-outline" href="connectors/">קונקטורים</a></div>')
+    return '<div class="topbar topbar-hub rise">' + btns + '</div>'
 
 
 def download_heading_html():
