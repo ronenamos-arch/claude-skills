@@ -172,3 +172,5 @@ body.cx header.cx-hero{max-width:none !important; width:100%}
   body.cx .cx-hero .hero-text{padding-top:34px}
 }
 @media (min-width:860px){.cx-hero{margin-bottom:22px}}
+@media (max-width:640px){body.cx .free-pic img{object-fit:contain !important; height:auto !important; aspect-ratio:auto !important}}
+@media (max-width:640px){body.cx .free-pic{aspect-ratio:auto !important}}
