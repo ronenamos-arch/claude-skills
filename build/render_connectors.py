@@ -122,6 +122,35 @@ ZAPIER = {
                 ("Zapier MCP: התחלה מהירה", "https://docs.zapier.com/mcp/get-started/quickstart")],
 }
 
+# Real screenshots of each official home page, captured 2026-12-02 (assets/connectors/<key>.webp).
+SHOTS = {
+    "gmail": ("https://workspace.google.com/products/gmail/", "workspace.google.com", "Gmail"),
+    "calendar": ("https://workspace.google.com/products/calendar/", "workspace.google.com", "Google Calendar"),
+    "drive": ("https://workspace.google.com/products/drive/", "workspace.google.com", "Google Drive"),
+    "m365": ("https://www.microsoft.com/en-us/microsoft-365", "microsoft.com", "Microsoft 365"),
+    "buffer": ("https://buffer.com/", "buffer.com", "Buffer"),
+    "canva": ("https://www.canva.com/", "canva.com", "Canva"),
+    "github": ("https://github.com/", "github.com", "GitHub"),
+    "notebooklm": ("https://notebooklm.google/", "notebooklm.google", "NotebookLM"),
+    "zapier": ("https://zapier.com/", "zapier.com", "Zapier"),
+    "composio": ("https://composio.dev/", "composio.dev", "Composio"),
+    "kphi": ("https://k-phi.com/", "k-phi.com", "K-φ"),
+}
+KEYS = {"Gmail": "gmail", "Google Calendar": "calendar", "Google Drive": "drive", "Microsoft 365": "m365",
+        "Buffer": "buffer", "Canva": "canva", "GitHub": "github", "NotebookLM": "notebooklm",
+        "Zapier": "zapier", "Composio": "composio", "K-φ": "kphi"}
+
+
+def shot_html(name, prefix="", big=False):
+    key = KEYS[name]
+    url, dom, label = SHOTS[key]
+    cls = "cx-shot big" if big else "cx-shot"
+    return (f'<figure class="{cls}"><a class="cx-pic" href="{url}" target="_blank" rel="noopener">'
+            f'<img src="{prefix}assets/connectors/{key}.webp" width="960" height="353" loading="lazy" '
+            f'alt="צילום מסך של הדף הראשי של {esc(label)}"></a>'
+            f'<figcaption>צילום מסך מהאתר הרשמי, 2.12.2026 · <a href="{url}" target="_blank" rel="noopener">{dom} ↗</a></figcaption></figure>')
+
+
 CSS_LINK = '<link rel="stylesheet" href="{p}assets/connectors.css">'
 
 
@@ -155,7 +184,7 @@ def steps_html(steps):
 
 def basic_card(c):
     return f"""<li class="cx-card reveal">
-  <span class="cx-ic" aria-hidden="true">{c['icon']}</span>
+  {shot_html(c['name'], '../')}
   <span class="cx-t">{esc(c['name'])}</span>
   <span class="cx-d">{esc(c['what'])}</span>
   <span class="cx-ask">לדוגמה: "{esc(c['ask'])}"</span>
@@ -166,15 +195,14 @@ def basic_card(c):
 def vendor_card(c):
     if c.get("page"):
         return f"""<li class="cx-card cx-link reveal">
-  <a class="cx-cover" href="{esc(c['page'])}" aria-label="{esc(c['name'])}: דף נפרד"></a>
-  <span class="cx-ic" aria-hidden="true">{c['icon']}</span>
+  {shot_html(c['name'], '../')}
   <span class="cx-t">{esc(c['name'])} <span class="badge ext">דף נפרד ↗</span></span>
   <span class="cx-d">{esc(c['what'])}</span>
-  <span class="cx-go">לדף של {esc(c['name'])} ←</span>
+  <a class="cx-go" href="{esc(c['page'])}">לדף של {esc(c['name'])} ←</a>
 </li>"""
     note = f'<span class="cx-note">{esc(c["note"])}</span>' if c.get("note") else ""
     return f"""<li class="cx-card reveal">
-  <span class="cx-ic" aria-hidden="true">{c['icon']}</span>
+  {shot_html(c['name'], '../')}
   <span class="cx-t">{esc(c['name'])}</span>
   <span class="cx-d">{esc(c['what'])}</span>
   <details class="cx-how"><summary>איך מחברים</summary>{steps_html(c['steps'])}
@@ -205,15 +233,19 @@ def hub():
     k = KPI
     kn = "".join(f"<li>{esc(n)}</li>" for n in k["notes"])
     kg = "".join(f"<li>{esc(n)}</li>" for n in k["gives"])
+    fan = "".join(f'<img src="../assets/connectors/{k}.webp" alt="" width="480" height="177">'
+                  for k in ("gmail", "zapier", "canva"))
     body = "\n".join([
         aurora_html(dim=True), '<div class="wrap">',
         topbar("../", "<span>קונקטורים</span>"),
-        """<header class="hero hero-skill"><div class="hero-text">
-  <div class="skill-icon rise" aria-hidden="true"><span>🔌</span></div>
+        f"""<header class="hero hero-skill"><div class="hero-text">
   <h1 class="rise">קונקטורים ל-Claude</h1>
   <p class="sub rise">קונקטורים (חיבורים) מאפשרים ל-Claude לעבוד עם המייל, היומן, הקבצים והכלים שאתם כבר משתמשים בהם. לכל קונקטור: הסבר קצר, דוגמה ושלבי חיבור.</p>
-</div></header>""",
-        f"""<section class="reveal"><h2>הבסיס שכולם מכירים</h2>
+  <div class="cta rise"><a class="btn" href="#basics">הבסיס שכולם מכירים</a><a class="btn ghost" href="#special">K-φ לניתוח דוחות</a></div>
+</div>
+<div class="cx-fan rise" aria-hidden="true">{fan}</div></header>""",
+        '<div class="cx-light">',
+        f"""<section class="reveal" id="basics"><h2>הבסיס שכולם מכירים</h2>
 <p class="muted">החיבור הרגיל: ב-Claude נכנסים ל-Customize ואז Connectors, בוחרים את השירות, לוחצים Connect ומתחברים לחשבון.</p>
 <ul class="cx-grid">{"".join(basic_card(c) for c in BASIC)}</ul>
 <aside class="cx-callout"><h3>חשבון עבודה של Microsoft</h3><ul class="cx-warn">{"".join(f"<li>{esc(n)}</li>" for n in BASIC_NOTE)}</ul></aside></section>""",
@@ -222,7 +254,8 @@ def hub():
 <ul class="cx-grid">{"".join(vendor_card(c) for c in VENDORS)}</ul></section>""",
         f"""<section class="reveal" id="special"><h2>מיוחד: K-φ לניתוח דוחות כספיים</h2>
 <div class="card cx-kcard">
-  <p class="cx-big"><span aria-hidden="true">{k['icon']}</span> {esc(k['name'])}</p>
+  {shot_html('K-φ', '../', True)}
+  <p class="cx-big">{esc(k['name'])}</p>
   <p>{esc(k['what'])}</p>
   <h3>מה הוא עושה</h3><ul class="checks">{kg}</ul>
   <h3>איך מחברים</h3>{steps_html(k['steps'])}
@@ -230,12 +263,13 @@ def hub():
   <h3>מה כדאי לדעת לפני</h3><ul class="cx-warn">{kn}</ul>
   <p>{src_link(k['src'], 'התיעוד של K-φ')}</p>
 </div></section>""",
+        '</div>',
         cta_html("../"), footer_html(rights=True), "</div>",
     ])
     write_text(OUT / "index.html", shell(
         f"קונקטורים ל-Claude · {COMMUNITY_NAME}",
         "קונקטורים ל-Claude: Gmail, Google Calendar, Microsoft 365, Zapier, Composio, Buffer, Canva, GitHub, NotebookLM ו-K-φ, עם דוגמה ושלבי חיבור.",
-        "🔌", body, "../", "connectors/"))
+        "", body, "../", "connectors/"))
 
 
 def detail(p):
@@ -248,24 +282,25 @@ def detail(p):
         aurora_html(dim=True), '<div class="wrap">',
         topbar("../../", f'<a href="../">קונקטורים</a> <span class="sep">/</span> <span>{esc(p["name"])}</span>'),
         f"""<header class="hero hero-skill"><div class="hero-text">
-  <div class="skill-icon rise" aria-hidden="true"><span>{p['icon']}</span></div>
   <h1 class="rise">{esc(p['name'])} ב-Claude</h1>
   <p class="sub rise">{esc(p['tagline'])}</p>
   <div class="cta rise"><a class="btn" href="#connect">איך מחברים</a>
   <a class="btn ghost" href="../">→ לכל הקונקטורים</a></div>
 </div></header>""",
-        f'<section class="reveal"><h2>מה זה</h2><div class="card prose">{paras}</div></section>',
+        '<div class="cx-light">',
+        f'<section class="reveal">{shot_html(p["name"], "../../", True)}<h2>מה זה</h2><div class="card prose">{paras}</div></section>',
         f'<section id="connect" class="reveal"><h2>איך מחברים</h2><div class="card">{steps_html(p["steps"])}</div></section>',
         f"""<section class="reveal"><h2>דוגמה לניסוח</h2>
 <ul class="says"><li class="say">"{esc(p['ask'])}"</li></ul>
 <p class="muted">{esc(p['ask_note'])}</p></section>""",
         f'<section class="reveal"><h2>מה כדאי לדעת</h2><div class="card"><ul class="cx-warn">{checks}</ul></div></section>',
         f'<section class="reveal"><h2>מקורות רשמיים</h2><ul class="cx-srcs">{srcs}</ul></section>',
+        '</div>',
         '<nav class="back"><a class="btn ghost" href="../">→ לכל הקונקטורים</a></nav>',
         cta_html("../../"), footer_html(rights=True), "</div>",
     ])
     write_text(OUT / p["slug"] / "index.html", shell(
-        f"{p['name']} ב-Claude · {COMMUNITY_NAME}", p["tagline"], p["icon"], body, "../../",
+        f"{p['name']} ב-Claude · {COMMUNITY_NAME}", p["tagline"], "", body, "../../",
         f"connectors/{p['slug']}/"))
 
 

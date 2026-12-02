@@ -51,3 +51,45 @@
 .cx-how summary{min-height:40px; padding:8px 0}
 .cx-src{min-height:40px; padding:6px 0 4px}
 .cx-card .cx-how{margin-bottom:0}
+
+/* ---- v2: image-led, lighter ---- */
+.cx-light{background:#f5f2ea; color:#1b1d24; border-radius:22px; padding:22px 16px 10px; margin:14px 0 26px}
+.cx-light h2,.cx-light h3{color:#1b1d24}
+.cx-light .muted{color:#4b5160}
+.cx-light a{color:#8a4b00}
+.cx-light .card{background:#fff; border-color:#e4dfd2; color:#1b1d24}
+.cx-light .tag{color:#4b5160}
+.cx-card{background:#fff; border-color:#e4dfd2; box-shadow:0 6px 18px rgba(40,30,0,.08); padding:0 0 14px; overflow:hidden}
+.cx-card > *:not(.cx-shot){margin-inline:16px}
+.cx-shot{margin:0 0 6px}
+.cx-shot .cx-pic{display:block; background:#e9e5da}
+.cx-shot img{display:block; width:100%; height:auto; aspect-ratio:960/353; object-fit:cover}
+.cx-shot figcaption{font-size:.85rem; color:#5a6070; padding:6px 16px 0}
+.cx-shot.big{margin:0 0 14px}
+.cx-shot.big img{border-radius:12px; border:1px solid #e4dfd2}
+.cx-shot.big figcaption{padding:8px 2px 0}
+.cx-t{color:#1b1d24; margin-top:6px}
+.cx-d{color:#434a5a}
+.cx-ask{background:#f3efe4; border-color:#e4dfd2; color:#1b1d24}
+.cx-note{color:#4b5160}
+.cx-how summary{color:#8a4b00}
+.cx-go{color:#8a4b00; font-weight:700; text-decoration:none}
+.cx-warn{color:#2a2f3a}
+.cx-callout{background:#fff7e0; border-color:#e9d9a6}
+.cx-callout h3{color:#7a4a00}
+.cx-src{color:#8a4b00}
+.cx-light .badge.ext{background:#efe9d8; color:#5a4a1a; border-color:#e0d6b8}
+.cx-light .promptbox,.cx-box{background:#eef0f4}
+.cx-light pre{color:#1b1d24}
+.cx-light .copybtn{background:#1b1d24; color:#fff; border-color:#1b1d24}
+.cx-light .say,.cx-light .says .say{background:#fff; border-color:#e4dfd2; color:#1b1d24}
+.cx-light ol.steps li{color:#1b1d24}
+.cx-kcard .cx-big{font-size:1.4rem; margin-top:4px}
+.cx-srcs a{color:#8a4b00}
+.cx-fan{position:relative; display:flex; gap:10px; justify-content:center; margin:22px 0 4px}
+.cx-fan img{width:31%; height:auto; border-radius:12px; border:1px solid rgba(255,255,255,.18); box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.cx-fan img:nth-child(1){transform:rotate(-3deg)}
+.cx-fan img:nth-child(3){transform:rotate(3deg)}
+.cx-fan img:nth-child(2){transform:translateY(-8px)}
+@media (min-width:760px){.cx-light{padding:28px 26px 14px}}
+.cx-fan{align-items:center} .cx-fan img{width:32%; flex:0 0 32%}
