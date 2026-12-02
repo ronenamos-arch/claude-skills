@@ -1,0 +1,26 @@
+/* Connectors pages only. Loaded after site.css. */
+.cx-grid{list-style:none; padding:0; margin:0 0 14px; display:grid; gap:14px;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.cx-card{position:relative; display:flex; flex-direction:column; gap:8px; min-width:0;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 14px}
+.cx-ic{font-size:1.9rem; line-height:1}
+.cx-t{font-weight:700; font-size:1.08rem}
+.cx-d{color:var(--muted); font-size:.94rem; line-height:1.55}
+.cx-ask{display:block; background:var(--card-2); border:1px solid var(--line); border-radius:10px;
+  padding:8px 12px; font-size:.92rem; margin-top:4px}
+.cx-note{display:block; color:var(--muted); font-size:.9rem; margin-top:8px}
+.cx-src{margin-top:auto; padding-top:6px; font-size:.88rem}
+.cx-how{margin-top:2px}
+.cx-how summary{cursor:pointer; color:var(--gold); font-weight:600; padding:6px 0}
+.cx-how ol.steps{margin-top:10px}
+.cx-link{transition:transform 200ms var(--ease-out), border-color 200ms}
+.cx-link:hover{border-color:var(--gold)}
+.cx-cover{position:absolute; inset:0; z-index:1; border-radius:inherit}
+.cx-go{margin-top:auto; padding-top:6px; color:var(--gold); font-weight:600}
+.cx-special{border-color:#4a3f1c; background:linear-gradient(160deg,#241f12 0%,var(--card) 60%)}
+.cx-big{font-size:1.5rem; font-weight:800; margin:0 0 8px}
+.cx-warn{padding-inline-start:20px; margin:8px 0}
+.cx-warn li{margin:6px 0}
+.cx-srcs{list-style:none; padding:0; margin:0}
+.cx-srcs li{margin:8px 0}
+@media (max-width:560px){.cx-grid{grid-template-columns:1fr}}
