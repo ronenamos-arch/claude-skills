@@ -45,6 +45,7 @@ skill prototype
 skill website-launch-checklist
 skill archive-media
 skill production-safety-guard
+skill chat-brief
 skill floorplan-3d
 skill pre-build-setup
 skill threejs-viewer
