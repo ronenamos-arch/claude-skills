@@ -57,7 +57,7 @@ VENDORS = [
      "note": "Claude קורא שמות קבצים ותוכן בלבד. הוא לא רואה היסטוריית קומיטים, Pull Requests או Issues. לעריכת קוד ולפתיחת Pull Requests משתמשים ב-Claude Code.",
      "src": "https://claude.com/docs/connectors/github"},
     {"icon": "📓", "name": "NotebookLM",
-     "what": "גוגל מציעה שרת MCP רשמי ליצירת מחברות והוספת מקורות אליהן. שם ה-API אצל גוגל: Gemini Notebook API",
+     "what": "גוגל מציעה שרת MCP רשמי ליצירת מחברות והוספת מקורות. בגוגל קוראים לו Gemini Notebook API.",
      "steps": ["מפעילים את ה-API בפרויקט Google Cloud", "נכנסים עם חשבון גוגל אישי ומנפיקים טוקן עם ההרשאה notebook", "מוסיפים את השרת notebook.googleapis.com/mcp לכלי שתומך ב-MCP, למשל Claude Code"],
      "ask": "תיצור מחברת חדשה ותוסיף אליה את הכתובת הזו כמקור",
      "note": "ההגדרה מיועדת למפתחים ודורשת פרויקט Google Cloud. לפי התיעוד נדרש חשבון גוגל אישי, וחשבונות Workspace עדיין לא נתמכים.",
@@ -67,19 +67,19 @@ VENDORS = [
 KPI = {
     "icon": "📊", "name": "K-φ",
     "what": "לפי K-φ, זה מנוע חישוב שמקבל ייצוא חשבונאי (יומן ראשי או מאזן בוחן) ומחזיר דוחות ומדדים כספיים בתוך השיחה.",
-    "gives": ["לפי K-φ: דוח רווח והפסד ומאזן, ויותר מ-20 מדדים (KPI)",
-              "לפי K-φ: בדיקת קובננטים בנקאיים לפי ספים שמגדירים",
-              "לפי K-φ: הסבר לכל מדד, עם הנוסחה והחשבונות שמאחוריו",
-              "לפי K-φ: המספרים מחושבים במנוע קבוע, ואותו קובץ נותן אותן תוצאות בכל פעם"],
+    "gives": ["דוח רווח והפסד ומאזן, ויותר מ-20 מדדים (KPI)",
+              "בדיקת קובננטים בנקאיים לפי ספים שמגדירים",
+              "הסבר לכל מדד, עם הנוסחה והחשבונות שמאחוריו",
+              "המספרים מחושבים במנוע קבוע, ואותו קובץ נותן אותן תוצאות בכל פעם"],
     "ask": "הנה היומן הראשי שלי, תחשב לי מדדי נזילות ותבדוק קובננטים בנקאיים",
     "steps": ["ב-Claude נכנסים ל-Customize ואז Connectors",
               ("לוחצים Add custom connector ומדביקים את הכתובת הזו:", "https://mcp.k-phi.com/mcp"),
               "מדביקים יומן ראשי בשיחה ומבקשים ניתוח"],
     "notes": [
-        "לפי K-φ: אין צורך בחשבון או במפתח. כל ניתוח נשמר 24 שעות ואז נמחק, אלא אם מאשרים מייל.",
+        "אין צורך בחשבון או במפתח. כל ניתוח נשמר 24 שעות ואז נמחק, אלא אם מאשרים מייל.",
         "הקובץ עובר דרך Claude לפני שהוא מגיע ל-K-φ. לפני העלאת נתוני לקוח אמיתיים כדאי לבדוק את מדיניות הפרטיות.",
         "כרגע עובד טוב יותר עם שמות חשבונות באנגלית.",
-        "לפי K-φ: בקובץ עם כמה חברות הסכום הוא חיבור פשוט, בלי המרת מטבע ובלי ביטול עסקאות בין-חברתיות.",
+        "בקובץ עם כמה חברות הסכום הוא חיבור פשוט, בלי המרת מטבע ובלי ביטול עסקאות בין-חברתיות.",
     ],
     "src": "https://k-phi.com/mcp",
 }
@@ -154,6 +154,11 @@ def shot_html(name, prefix="", big=False):
 CSS_LINK = '<link rel="stylesheet" href="{p}assets/connectors.css">'
 
 
+def host(u):
+    from urllib.parse import urlparse
+    return urlparse(u).netloc.replace('www.','')
+
+
 def src_link(url, label="מקור רשמי"):
     return f'<a class="cx-src" href="{esc(url)}" target="_blank" rel="noopener">{label} ↗</a>'
 
@@ -188,7 +193,7 @@ def basic_card(c):
   <span class="cx-t">{esc(c['name'])}</span>
   <span class="cx-d">{esc(c['what'])}</span>
   <span class="cx-ask">לדוגמה: "{esc(c['ask'])}"</span>
-  {src_link(c['src'])}
+  {src_link(c['src']) if host(c['src']) != host(SHOTS[KEYS[c['name']]][0]) else ''}
 </li>"""
 
 
@@ -206,8 +211,8 @@ def vendor_card(c):
   <span class="cx-t">{esc(c['name'])}</span>
   <span class="cx-d">{esc(c['what'])}</span>
   <details class="cx-how"><summary>איך מחברים</summary>{steps_html(c['steps'])}
-    <span class="cx-ask">לדוגמה: "{esc(c['ask'])}"</span>{note}</details>
-  {src_link(c['src'])}
+    <span class="cx-ask">לדוגמה: "{esc(c['ask'])}"</span>{note}
+    <span class="cx-docs">{src_link(c['src'], 'תיעוד רשמי')}</span></details>
 </li>"""
 
 
@@ -250,15 +255,15 @@ def hub():
         f"""<section class="reveal"><h2>כלים וספקים</h2>
 <p class="muted">Zapier ו-Composio מחברים אפליקציות רבות דרך חיבור אחד, ולכל אחד מהם יש דף משלו.</p>
 <ul class="cx-grid">{"".join(vendor_card(c) for c in VENDORS)}</ul></section>""",
-        f"""<section class="reveal" id="special"><h2>מיוחד: K-φ לניתוח דוחות כספיים</h2>
+        f"""<section class="reveal" id="special"><h2>מיוחד: K-φ לדוחות כספיים</h2>
 <div class="card cx-kcard">
   {shot_html('K-φ', '../', True)}
   <p class="cx-big">{esc(k['name'])}</p>
   <p>{esc(k['what'])}</p>
-  <h3>מה הוא עושה</h3><ul class="checks">{kg}</ul>
+  <h3>מה הוא עושה (לפי K-φ)</h3><ul class="checks">{kg}</ul>
   <h3>איך מחברים</h3>{steps_html(k['steps'])}
   <p class="say">"{esc(k['ask'])}"</p>
-  <h3>מה כדאי לדעת לפני</h3><ul class="cx-warn">{kn}</ul>
+  <h3>מה כדאי לדעת לפני (לפי K-φ)</h3><ul class="cx-warn">{kn}</ul>
   <p>{src_link(k['src'], 'התיעוד של K-φ')}</p>
 </div></section>""",
         '</div>',
