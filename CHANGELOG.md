@@ -11,6 +11,11 @@
 כל שינוי משמעותי לפרויקט מתועד כאן.
 פורמט: [Keep a Changelog](https://keepachangelog.com) · גרסאות: [SemVer](https://semver.org).
 
+## [1.18.1] - 2026-12-03
+
+### Removed (הוסר)
+- הסקיל icm-architect הוסר מהמרכז. בסך הכול 51 סקילים.
+
 ## [1.18.0] - 2026-12-02
 
 ### Added (תוסף)

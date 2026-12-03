@@ -40,9 +40,9 @@ curl -fsSL https://ronenamos-arch.github.io/claude-skills/install.sh | bash -s -
 אייקון חדשים - מריצים שוב את `og_images.py`: לתמונה מתקבל שם קובץ חדש, והרשתות לא
 מציגות את הישנה מהזיכרון.
 
-## סקילים חדשים: ראיית חשבון ישראלית ו-ICM
+## סקילים חדשים: ראיית חשבון ישראלית
 
-נוספו 14 סקילים מהמאגר [AI-Finance-Transformation](https://github.com/ronenamos-arch/AI-Finance-Transformation) וסקיל [ICM Architect](https://github.com/ronenamos-arch/icm-architect). לכל אחד דף הסבר בעברית, חבילת התקנה וקובצי מקור מלאים. בסך הכול: 44 סקילים.
+נוספו 14 סקילים מהמאגר [AI-Finance-Transformation](https://github.com/ronenamos-arch/AI-Finance-Transformation). לכל אחד דף הסבר בעברית, חבילת התקנה וקובצי מקור מלאים. בסך הכול: 44 סקילים.
 
 סקילי החשבונאות הם כלי עזר. קובצי המקור הועתקו כפי שהם ולא עברו אימות מקצועי של שיעורים, ספים או הוראות דין. יש לאמת מידע עדכני ולבדוק כל פלט לפני דיווח או פעולה כספית.
 
@@ -60,7 +60,6 @@ curl -fsSL https://ronenamos-arch.github.io/claude-skills/install.sh | bash -s -
 - [חילוץ נתונים מקבלות](https://ronenamos-arch.github.io/claude-skills/skills/israeli-receipt-scanner/): קריאת קבלות וחשבוניות ישראליות והמרת פרטי העסקה לטבלת נתונים או JSON.
 - [בניית חיבור חשבוניות לשע״מ](https://ronenamos-arch.github.io/claude-skills/skills/israeli-shaam-e-invoice-builder/): תכנון אינטגרציה לשע״מ: אימות, בניית JSON, בדיקות וזרימת בקשת מספר הקצאה.
 - [הכנה ובדיקה של דוחות מע״מ](https://ronenamos-arch.github.io/claude-skills/skills/israeli-vat-reporting/): חישוב וריכוז מע״מ עסקאות ותשומות ובדיקת נתונים לקראת דיווח תקופתי.
-- [ארכיטקט סביבת עבודה ICM](https://ronenamos-arch.github.io/claude-skills/skills/icm-architect/): הפיכת תהליך או אוסף ידע לסביבת תיקיות שקופה, עם שלבים, הקשר ובדיקות.
 
 ## סקילים חדשים: Pivot, מסרטון לסקיל ומסמכים בעברית
 
@@ -78,7 +77,7 @@ curl -fsSL https://ronenamos-arch.github.io/claude-skills/install.sh | bash -s -
 
 ## סקיל חדש: שומר המסלול
 
-נוסף סקיל אחד, עם דף הסבר בעברית וחבילת התקנה. בסך הכול: 52 סקילים.
+נוסף סקיל אחד, עם דף הסבר בעברית וחבילת התקנה. בסך הכול: 51 סקילים.
 
 - [שומר המסלול: לדעת מתי Claude מאבד את ההנחיות](https://ronenamos-arch.github.io/claude-skills/skills/chat-brief/): סימן קבוע בתחילת כל תשובה, בדיקת המשכיות והעברה לשיחה חדשה.
 
@@ -88,7 +87,6 @@ curl -fsSL https://ronenamos-arch.github.io/claude-skills/install.sh | bash -s -
 שפורסם ברישיון MIT. תודה לקהילה על הבסיס.
 
 סקילי החשבונאות: Copyright (c) 2026 Skills IL (Yootech), MIT.
-ICM Architect: Copyright (c) 2026 Jake Van Clief, MIT.
 מחולל מסמכים בעברית: Copyright (c) 2026 Skills IL (Yootech), MIT.
 Astryx: Copyright (c) 2026 Meta Platforms, Inc., MIT.
 רישיונות המקור כלולים בכל תיקיית סקיל ובחבילת ההורדה.
